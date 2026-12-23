@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>밑빠진독저축은행 · 거래소</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%233182F6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EW%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%233182F6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EM%3C/text%3E%3C/svg%3E">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -13,7 +13,6 @@
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="game-core.js"></script>
-<script src="company-core.js"></script>
 <link rel="stylesheet" href="wj-ui.css">
 <script src="wj-ui.js"></script>
 <style>
@@ -34,21 +33,19 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <div style="min-height:100vh;display:flex;flex-direction:column;animation:{{ shakeAnim }}">
 <header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #E5E8EB">
   <div style="max-width:1320px;margin:0 auto;height:60px;display:flex;align-items:center;gap:28px;padding:0 20px">
-    <a href="trade.dc.html" style="display:flex;align-items:center;gap:8px;color:#191F28;font-weight:800;font-size:19px;letter-spacing:-0.5px;flex:none"><span style="width:28px;height:28px;border-radius:9px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">W</span>밑빠진독저축은행</a>
+    <a href="trade.dc.html" style="display:flex;align-items:center;gap:8px;color:#191F28;font-weight:800;font-size:19px;letter-spacing:-0.5px;flex:none"><span style="width:28px;height:28px;border-radius:9px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">M</span>밑빠진독저축은행</a>
     <nav style="display:flex;gap:2px;flex:1;overflow-x:auto">
       <a href="trade.dc.html" style="padding:8px 14px;border-radius:10px;color:#191F28;font-weight:700;font-size:15px;white-space:nowrap;background:#F2F4F6">거래소</a>
       <a href="bank.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">내 계좌</a>
       <a href="games.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">보드게임</a>
       <a href="tournament.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">토너먼트</a>
       <a href="estate.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">부동산</a>
-      <a href="company.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">증권사</a>
       <a href="coin.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">코인</a>
       <a href="ranking.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">랭킹</a>
-      <a href="hack.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">해킹</a>
       <a href="lotto.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">복권</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;flex:none">
-      <div style="text-align:right;line-height:1.25"><div style="font-size:12px;color:#8B95A1">{{ userName }}님 총자산</div><div style="font-weight:800;font-size:16px;color:{{ netColor }}">{{ netStr }}준</div></div>
+      <div style="text-align:right;line-height:1.25"><div style="font-size:12px;color:#8B95A1">{{ userName }}님 총자산</div><div style="font-weight:800;font-size:16px;color:{{ netColor }}">{{ netStr }}밑</div></div>
       <button onClick="{{ toggleMute }}" style="height:34px;padding:0 12px;border-radius:9px;border:0;background:#F2F4F6;color:#4E5968;cursor:pointer;font-size:13px;font-weight:600">{{ muteLabel }}</button>
       <button onClick="{{ logout }}" style="height:34px;padding:0 12px;border-radius:9px;border:0;background:#F2F4F6;color:#4E5968;cursor:pointer;font-size:13px;font-weight:600" style-hover="color:#F04452">로그아웃</button>
     </div>
@@ -121,8 +118,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start">
           <div>
             <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#8B95A1;font-weight:500"><span style="font-weight:700;color:#191F28;font-size:17px">{{ selName }}</span>{{ selCode }} · {{ selSector }}<span style="display:inline-flex;align-items:center;gap:4px;color:{{ liveColor }};font-weight:700;font-size:12px;margin-left:4px"><span style="width:6px;height:6px;border-radius:50%;background:{{ liveColor }};animation:wjblink 1s infinite"></span>{{ liveLabel }}</span></div>
-            <div style="font-weight:800;font-size:40px;letter-spacing:-1.2px;margin-top:6px;line-height:1.1">{{ selPrice }}준</div>
-            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap"><span style="font-weight:600;font-size:15px;color:{{ selColor }}">전일 대비 {{ selDiff }}준 ({{ selPct }})</span><sc-if value="{{ selLim }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;background:{{ selLimBg }};color:#fff">{{ selLimTag }}</span></sc-if></div>
+            <div style="font-weight:800;font-size:40px;letter-spacing:-1.2px;margin-top:6px;line-height:1.1">{{ selPrice }}밑</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;flex-wrap:wrap"><span style="font-weight:600;font-size:15px;color:{{ selColor }}">전일 대비 {{ selDiff }}밑 ({{ selPct }})</span><sc-if value="{{ selLim }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;font-weight:800;padding:3px 8px;border-radius:6px;background:{{ selLimBg }};color:#fff">{{ selLimTag }}</span></sc-if></div>
             <div style="display:flex;gap:14px;font-size:13px;color:#8B95A1;margin-top:6px;flex-wrap:wrap"><span>전일 종가 {{ selPrev }}</span><span>시가 {{ selOpen }}</span><span>1분 {{ sel1m }}</span><span>상한가 <b style="color:#F04452;font-weight:700">{{ selUp }}</b></span><span>하한가 <b style="color:#3182F6;font-weight:700">{{ selDn }}</b></span></div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end">
@@ -170,7 +167,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
           <button onClick="{{ sideBuy }}" style="height:40px;border:0;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;background:{{ buyTabBg }};color:{{ buyTabFg }}">구매</button>
           <button onClick="{{ sideSell }}" style="height:40px;border:0;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;background:{{ sellTabBg }};color:{{ sellTabFg }}">판매</button>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;color:#8B95A1">시장가</span><span style="font-weight:700;font-size:17px">{{ selPrice }}준</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px;color:#8B95A1">시장가</span><span style="font-weight:700;font-size:17px">{{ selPrice }}밑</span></div>
         <div>
           <div style="font-size:14px;color:#8B95A1;margin-bottom:8px">수량</div>
           <div style="display:flex;align-items:center;background:#F2F4F6;border-radius:14px;height:56px;padding:0 6px">
@@ -186,8 +183,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;font-size:14px;border-top:1px solid #F2F4F6">
           <div style="display:flex;justify-content:space-between;color:#8B95A1;padding-top:12px"><span>{{ availLabel }}</span><span style="color:#4E5968;font-weight:600">{{ availStr }}</span></div>
-          <sc-if value="{{ showTax }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;color:#8B95A1"><span>{{ taxRate }}</span><span style="color:#F04452;font-weight:600">{{ taxEst }}준</span></div></sc-if>
-          <div style="display:flex;justify-content:space-between;color:#8B95A1;align-items:baseline"><span>{{ totalLabel }}</span><span style="color:#191F28;font-weight:800;font-size:19px">{{ orderTotal }}준</span></div>
+          <sc-if value="{{ showTax }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;color:#8B95A1"><span>{{ taxRate }}</span><span style="color:#F04452;font-weight:600">{{ taxEst }}밑</span></div></sc-if>
+          <div style="display:flex;justify-content:space-between;color:#8B95A1;align-items:baseline"><span>{{ totalLabel }}</span><span style="color:#191F28;font-weight:800;font-size:19px">{{ orderTotal }}밑</span></div>
         </div>
         <div style="padding:10px 12px;border-radius:11px;background:{{ marketBg }};color:{{ marketFg }};font-size:13px;font-weight:800;text-align:center">{{ marketLabel }}</div>
         <button onClick="{{ submit }}" disabled="{{ marketClosed }}" style="height:56px;border:0;border-radius:16px;font-size:17px;font-weight:700;cursor:pointer;color:#fff;background:{{ submitBg }};opacity:{{ submitOpacity }}" style-active="transform:scale(0.97)" style-hover="filter:brightness(.95)">{{ submitLabel }}</button>
@@ -215,7 +212,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
         <div style="font-size:17px;font-weight:800">🔔 가격 알림</div>
         <div style="font-size:12px;color:#8B95A1">이 브라우저에서 목표가에 도달하면 알려드려요.</div>
         <div style="display:flex;gap:7px"><input type="text" inputmode="numeric" pattern="[0-9]*" value="{{ alertTarget }}" onInput="{{ setAlertTarget }}" placeholder="목표 가격" aria-label="가격 알림 목표" style="min-width:0;flex:1;height:42px;padding:0 12px;border:0;border-radius:10px;background:#F2F4F6;outline:none"><button onClick="{{ addAlert }}" style="border:0;border-radius:10px;background:#3182F6;color:#fff;padding:0 13px;font-weight:800">설정</button></div>
-        <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#F9FAFB;font-size:12px"><span style="flex:1;font-weight:700">{{ a.name }} {{ a.direction }} {{ a.price }}준</span><button onClick="{{ a.remove }}" aria-label="알림 삭제" style="border:0;background:transparent;color:#8B95A1;font-size:16px">×</button></div></sc-for>
+        <sc-for list="{{ alerts }}" as="a" hint-placeholder-count="0"><div style="display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:10px;background:#F9FAFB;font-size:12px"><span style="flex:1;font-weight:700">{{ a.name }} {{ a.direction }} {{ a.price }}밑</span><button onClick="{{ a.remove }}" aria-label="알림 삭제" style="border:0;background:transparent;color:#8B95A1;font-size:16px">×</button></div></sc-for>
       </div>
     </section>
   </main>
@@ -234,8 +231,8 @@ class Component extends DCLogic {
     await WJ.authReady;
     const uid = WJ.requireUser(); if (!uid) return;
     this.uid = uid;
-    let alerts = []; try { alerts = JSON.parse(localStorage.getItem("wj_alerts_" + uid) || "[]").filter(a => Number.isInteger(a.i) && Number.isFinite(a.target)); } catch (e) {}
-    this.setState({ t: WJ.now(), mute: localStorage.getItem("wj_mute") === "1", streak: +(localStorage.getItem("wj_streak") || 0), sel: +(localStorage.getItem("wj_sel") || 0), alerts });
+    let alerts = []; try { alerts = JSON.parse(localStorage.getItem("wj_alerts_" + uid) || "[]").filter(a => WJ.STOCKS[a.i] && Number.isFinite(a.target)); } catch (e) {}
+    this.setState({ t: WJ.now(), mute: localStorage.getItem("wj_mute") === "1", streak: +(localStorage.getItem("wj_streak") || 0), sel: WJ.STOCKS[+localStorage.getItem("wj_sel")] ? +localStorage.getItem("wj_sel") : 0, alerts });
     const db = await WJ.ready;
     this.ref = db.ref("users/" + uid);
     this.ref.on("value", s => { const u = s.val(); if (!u) return WJ.logout(); if (u.banned) return WJ.logout(); this.setState({ user: u }); });
@@ -307,13 +304,11 @@ class Component extends DCLogic {
   pick = (i) => { WJ.sfx("click"); localStorage.setItem("wj_sel", i); this.setState({ sel: i, qty: 1, msg: "" }, () => this.draw()); };
   addAlert = () => { const target = Math.floor(+this.state.alertTarget), i = this.state.sel; if (!(target > 0)) return this.note("목표 가격을 입력하세요"); const up = target >= WJ.price(i, WJ.now()), alerts = this.state.alerts.filter(a => a.i !== i).concat({ i, target, up }); localStorage.setItem("wj_alerts_" + this.uid, JSON.stringify(alerts)); this.setState({ alerts, alertTarget: "" }); this.note(WJ.stockAt(i).name + " 가격 알림을 설정했어요", "🔔"); };
   removeAlert = i => { const alerts = this.state.alerts.filter(a => a.i !== i); localStorage.setItem("wj_alerts_" + this.uid, JSON.stringify(alerts)); this.setState({ alerts }); };
-  vco() { return window.WJC && this.state.sel >= WJC.BASE ? [WJC.cidOf(this.state.sel), WJC.co(WJC.cidOf(this.state.sel))] : null; }
-  maxQty() { const u = this.state.user; if (!u) return 0; const p = WJ.price(this.state.sel, WJ.now()); const vc = this.vco(); if (vc) { if (!vc[1]) return 0; return this.state.side === "buy" ? Math.floor((u.cash || 0) / (p * 1.01)) : ((vc[1].sh || {})[this.uid] || 0); } if (this.state.side === "buy") return Math.floor((u.cash || 0) / (p * (1 + WJ.TAX.buy))); const h = u.holdings && u.holdings[WJ.hk(this.state.sel)]; return h ? h.q : 0; }
+  maxQty() { const u = this.state.user; if (!u) return 0; const p = WJ.price(this.state.sel, WJ.now()); if (this.state.side === "buy") return Math.floor((u.cash || 0) / (p * (1 + WJ.TAX.buy))); const h = u.holdings && u.holdings[WJ.hk(this.state.sel)]; return h ? h.q : 0; }
   submit = async () => {
     if (!WJ.marketOpen()) return this.note(WJ.marketStatus(), "⏰");
     const qty = Math.floor(+this.state.qty); const i = this.state.sel, k = WJ.hk(i), side = this.state.side;
     if (!(qty > 0)) return this.note("수량을 입력하세요");
-    const vc = this.vco(); if (vc) { if (!vc[1]) return this.note("상장 폐지된 종목이에요"); const r = side === "buy" ? await WJC.buy(vc[0], vc[1], qty) : await WJC.sell(vc[0], vc[1], qty); if (!r.ok) return this.note(r.err || "주문 실패"); WJ.sfx && WJ.sfx("coin"); this.setState({ qty: 0 }); return this.note(vc[1].name + " " + qty + "주 " + (side === "buy" ? "매수" : "매도") + " 완료", "✅"); }
     const p = WJ.price(i, WJ.now()), gm = this.gm(); let res = null;
     const r = await this.ref.transaction(u => {
       if (!WJ.marketOpen()) { res = "closed"; return; }
@@ -326,14 +321,14 @@ class Component extends DCLogic {
     const s = WJ.stockAt(i);
     WJ.log(this.uid, side, { stock: s.name, qty, price: p, pnl: res.pnl || 0, tax: res.tax || 0 });
     if (res.tax > 0) WJ.db().ref("treasury/tax").transaction(v => (v || 0) + res.tax).catch(() => {});
-    const taxTxt = res.tax > 0 ? " · 세금 " + WJ.fmt(res.tax) + "준" : "";
-    if (side === "buy") { WJ.sfx("buy"); this.note(`<b>${s.name} ${WJ.fmt(qty)}주 매수</b> · ${WJ.fmt(p)}준 · 수수료 ${WJ.fmt(res.fee)}준`, "🛒"); return; }
+    const taxTxt = res.tax > 0 ? " · 세금 " + WJ.fmt(res.tax) + "밑" : "";
+    if (side === "buy") { WJ.sfx("buy"); this.note(`<b>${s.name} ${WJ.fmt(qty)}주 매수</b> · ${WJ.fmt(p)}밑 · 수수료 ${WJ.fmt(res.fee)}밑`, "🛒"); return; }
     if (res.pnl > 0) {
       const streak = this.state.streak + 1; localStorage.setItem("wj_streak", streak);
-      WJ.sfx("win"); this.note(`<b>${streak >= 2 ? streak + "연속 익절" : "익절"} +${WJ.fmt(res.pnl)}준</b> · ${s.name} ${WJ.pct(res.pct)}${taxTxt}`, "📈", 4200); this.setState({ streak });
+      WJ.sfx("win"); this.note(`<b>${streak >= 2 ? streak + "연속 익절" : "익절"} +${WJ.fmt(res.pnl)}밑</b> · ${s.name} ${WJ.pct(res.pct)}${taxTxt}`, "📈", 4200); this.setState({ streak });
     } else {
       localStorage.setItem("wj_streak", 0); WJ.sfx("lose");
-      this.note(`<b>${res.pnl < 0 ? "손절" : "본전"} ${WJ.signed(res.pnl)}준</b> · ${s.name} ${WJ.pct(res.pct)}${taxTxt}`, "📉", 4200); this.setState({ streak: 0 });
+      this.note(`<b>${res.pnl < 0 ? "손절" : "본전"} ${WJ.signed(res.pnl)}밑</b> · ${s.name} ${WJ.pct(res.pct)}${taxTxt}`, "📉", 4200); this.setState({ streak: 0 });
     }
   };
   liveBar(W, t, rows, news) {
@@ -342,7 +337,7 @@ class Component extends DCLogic {
     const mv = rows.slice().sort((a, b) => b.c - a.c), hot = rows.slice().sort((a, b) => Math.abs(b.m1) - Math.abs(a.m1));
     const T = [];
     news.slice(0, 4).forEach(n => T.push({ tag: n.good ? "호재" : "악재", tb: n.good ? "#FFF0F2" : "#EEF5FF", tf: n.good ? UPc : DNc, text: n.text, val: "", color: "#191F28", i: n.i }));
-    rank.slice(0, 3).forEach((r, i) => T.push({ tag: "자산 " + (i + 1) + "위", tb: "#FFF6E0", tf: "#E07B00", text: r.n, val: F(r.v) + "준", color: "#191F28" }));
+    rank.slice(0, 3).forEach((r, i) => T.push({ tag: "자산 " + (i + 1) + "위", tb: "#FFF6E0", tf: "#E07B00", text: r.n, val: F(r.v) + "밑", color: "#191F28" }));
     mv.slice(0, 3).forEach(r => T.push({ tag: "상승", tb: "#FFF0F2", tf: UPc, text: r.s.name, val: W.pct(r.c), color: UPc, i: r.s.i }));
     mv.slice(-2).forEach(r => T.push({ tag: "하락", tb: "#EEF5FF", tf: DNc, text: r.s.name, val: W.pct(r.c), color: DNc, i: r.s.i }));
     hot.slice(0, 2).forEach(r => T.push({ tag: "1분 " + (r.m1 > 0 ? "급등" : "급락"), tb: r.m1 > 0 ? "#FFF0F2" : "#EEF5FF", tf: r.m1 > 0 ? UPc : DNc, text: r.s.name, val: W.pct(r.m1), color: r.m1 > 0 ? UPc : DNc, i: r.s.i }));
@@ -368,9 +363,8 @@ class Component extends DCLogic {
         marketLabel: "시장을 불러오는 중…", submitLabel: "불러오는 중…", muteLabel: "소리 켜짐", selUp: "-", selDn: "-", selPrev: "-", selLim: false });
       return empty;
     }
-    const vH = {}; if (window.WJC) WJC.vstocks().forEach(v => { const x = WJC.co(v.cid) || {}, q = (x.sh || {})[this.uid] || 0; if (q > 0) vH[W.hk(v.i)] = { q, avg: (x.sha || {})[this.uid] || W.price(v.i, t) }; });
-    const H = Object.assign({}, u.holdings || {}, vH);
-    const rows = W.STOCKS.concat(window.WJC ? WJC.vstocks() : []).map(s => { const p = W.price(s.i, t), c = W.change(s.i, t), p1 = W.price(s.i, t - 60), m1 = (p - p1) / p1 * 100; return { s, p, c, m1 }; });
+    const H = u.holdings || {};
+    const rows = W.STOCKS.map(s => { const p = W.price(s.i, t), c = W.change(s.i, t), p1 = W.price(s.i, t - 60), m1 = (p - p1) / p1 * 100; return { s, p, c, m1 }; });
     const tape = rows.concat(rows).map(r => ({ name: r.s.name, pct: W.pct(r.c), color: col(r.c) }));
     const ql = st.q.trim();
     let list = rows.filter(r => (st.sector === "전체" || r.s.sector === st.sector) && (!ql || r.s.name.includes(ql)));
@@ -379,7 +373,7 @@ class Component extends DCLogic {
       name: r.s.name, sector: r.s.sector, held: h ? h.q + "주 보유" : r.s.code, initial: r.s.name[0], price: W.fmt(r.p), pct: W.pct(r.c), color: col(r.c),
       flash: this.flash[r.s.i] || "#191F28", lim: W.limitState(r.s.i, t) !== 0, limTag: W.limitState(r.s.i, t) > 0 ? "상한" : "하한", limBg: W.limitState(r.s.i, t) > 0 ? UP : DN, held: h ? h.q + "주 보유 · " + r.s.sector : r.s.sector, hot, hotBg: r.m1 > 0 ? UP : DN, bg: r.s.i === st.sel ? "#E8F3FF" : "transparent",
       avBg: h ? AC : "#F2F4F6", avFg: h ? "#FFFFFF" : "#4E5968", pick: () => this.pick(r.s.i) }; });
-    const sectorItems = W.SECTORS.concat(window.WJC && WJC.vstocks().length ? ["친구 증권사"] : []).map(sec => ({ label: sec, n: sec === "전체" ? W.STOCKS.length + (window.WJC ? WJC.vstocks().length : 0) : W.STOCKS.concat(window.WJC ? WJC.vstocks() : []).filter(s => s.sector === sec).length, color: sec === st.sector ? AC : "#191F28", bg: sec === st.sector ? "#E8F3FF" : "transparent", pick: () => this.setState({ sector: sec, sectorOpen: false }) }));
+    const sectorItems = W.SECTORS.map(sec => ({ label: sec, n: sec === "전체" ? W.STOCKS.length : W.STOCKS.filter(s => s.sector === sec).length, color: sec === st.sector ? AC : "#191F28", bg: sec === st.sector ? "#E8F3FF" : "transparent", pick: () => this.setState({ sector: sec, sectorOpen: false }) }));
     const seg = (arr, cur, key) => arr.map((o, k) => ({ label: o.label, bg: (o.v ?? k) === cur ? "#FFFFFF" : "transparent", color: (o.v ?? k) === cur ? "#191F28" : MU, sh: (o.v ?? k) === cur ? "0 1px 3px rgba(0,0,0,.08)" : "none", pick: () => this.setState({ [key]: o.v ?? k }, () => this.draw()) }));
     const sel = W.stockAt(st.sel), sp = W.price(st.sel, t), so = W.open(st.sel), sc = (sp - so) / so * 100, s1 = W.price(st.sel, t - 60);
     const hh = H[W.hk(st.sel)]; const hq = hh ? hh.q : 0; const pnl = hh ? (sp - hh.avg) * hq : 0; const ppct = hh ? (sp - hh.avg) / hh.avg * 100 : 0;

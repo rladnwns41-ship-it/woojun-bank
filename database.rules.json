@@ -59,11 +59,6 @@
       "$key": { ".write": "auth != null" }
     },
 
-    "companies": { ".read": "auth != null", "$cid": { ".write": "auth != null" } },
-    "companyLog": { ".read": "auth != null", "$cid": { ".write": "auth != null" } },
-    "companyChat": { ".read": "auth != null", "$cid": { ".write": "auth != null" } },
-    "cwars": { ".read": "auth != null", ".indexOn": ["ts"], "$id": { ".write": "auth != null" } },
-    "coGrave": { ".read": "auth != null", "$id": { ".write": "auth != null && !data.exists()" } },
     "estate": { ".read": "auth != null", "$pid": { ".write": "auth != null && $pid !== 'land'" } },
     "tourney": { ".read": "auth != null", ".write": "auth != null" },
 
@@ -126,12 +121,6 @@
     "treasury": {
       ".read": "auth != null",
       "tax": { ".write": "auth != null", ".validate": "newData.isNumber()" }
-    },
-    "hackLog": {
-      "$key": {
-        ".read": "auth != null",
-        "$id": { ".write": "auth != null && !data.exists()" }
-      }
     },
     "lotto": {
       ".read": "auth != null",

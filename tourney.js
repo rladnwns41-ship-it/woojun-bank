@@ -104,7 +104,7 @@
   async function join() {
     if (!T || T.st !== "invite") return; const id = T.id; let ok = false;
     const res = await tx(c => { ok = false; if (!c || c.id !== id || c.st !== "invite") return; c.p = c.p || {}; const p = c.p[me]; if (p && p.s !== "inv") return; c.p[me] = { n: myName || (p && p.n) || "?", s: "in" }; ok = true; return c; });
-    if (res.committed && ok) { await WJ.addCash(me, ENTRY, true); WJ.log(me, "game", { text: "토너먼트 참가 보너스", amount: ENTRY }); WJ.sfx("coin"); toast("토너먼트 참가 완료 · <b>+" + F(ENTRY) + "준</b>", "🎟️"); }
+    if (res.committed && ok) { await WJ.addCash(me, ENTRY, true); WJ.log(me, "game", { text: "토너먼트 참가 보너스", amount: ENTRY }); WJ.sfx("coin"); toast("토너먼트 참가 완료 · <b>+" + F(ENTRY) + "밑</b>", "🎟️"); }
   }
   async function decline() { if (!T || T.st !== "invite") return; const id = T.id; await tx(c => { if (!c || c.id !== id || c.st !== "invite") return; c.p = c.p || {}; const p = c.p[me]; if (p && p.s !== "inv") return; c.p[me] = { n: myName || (p && p.n) || "?", s: "out" }; return c; }); }
   async function respond(yes) {
@@ -120,7 +120,7 @@
     const t = now(), g = GAMES[T.g] || T.g;
     if (T.st === "invite" && T.p && T.p[me] && T.p[me].s === "inv" && t < T.until) {
       const n = Object.keys(T.p).filter(k => T.p[k].s === "in").length;
-      return { kind: "modal", eyebrow: "목요일 토너먼트 초대", title: g + " 토너먼트에 참가하세요", body: "수락하면 바로 <b>" + F(ENTRY) + "준</b> · 우승 상금 <b>" + F(T.prize || 0) + "준</b> · 지금 " + n + "명 참가", sec: Math.ceil((T.until - t) / 1000), total: INVITE_MS / 1000, no: ["decline", "거절"], yes: ["join", "수락하고 5만준 받기"] };
+      return { kind: "modal", eyebrow: "목요일 토너먼트 초대", title: g + " 토너먼트에 참가하세요", body: "수락하면 바로 <b>" + F(ENTRY) + "밑</b> · 우승 상금 <b>" + F(T.prize || 0) + "밑</b> · 지금 " + n + "명 참가", sec: Math.ceil((T.until - t) / 1000), total: INVITE_MS / 1000, no: ["decline", "거절"], yes: ["join", "수락하고 5만밑 받기"] };
     }
     if (T.st === "play") {
       const [m] = myMatch(T); if (!m || m.w || !m.a || !m.b) return null;
@@ -157,12 +157,12 @@
   // 상태가 바뀔 때 알림 (초대 · 라운드 결과 · 우승)
   function notice(c) {
     if (!c || !me) return;
-    if (c.st === "invite" && c.p && c.p[me] && c.p[me].s === "inv" && seenInvite !== c.id) { seenInvite = c.id; try { WJ.sfx("bell"); if (document.hidden) { WJUI.blink("● 토너먼트 초대!"); WJUI.notify("밑빠진독저축은행 토너먼트", (GAMES[c.g] || c.g) + " 토너먼트에 초대됐어요. 수락하면 5만준!"); } } catch (e) {} }
+    if (c.st === "invite" && c.p && c.p[me] && c.p[me].s === "inv" && seenInvite !== c.id) { seenInvite = c.id; try { WJ.sfx("bell"); if (document.hidden) { WJUI.blink("● 토너먼트 초대!"); WJUI.notify("밑빠진독저축은행 토너먼트", (GAMES[c.g] || c.g) + " 토너먼트에 초대됐어요. 수락하면 5만밑!"); } } catch (e) {} }
     (c.r || []).forEach((R, ri) => (R || []).forEach((m, i) => { if (!m || (m.a !== me && m.b !== me)) return; const k = c.id + ":" + ri + ":" + i;
       if (m.room && !m.w && !prevW[k + "r"]) { prevW[k + "r"] = 1; if (!onRoomPage(m.room)) { try { WJ.sfx("bell"); if (document.hidden) { WJUI.blink("● 대국 시작!"); WJUI.notify("밑빠진독저축은행 토너먼트", "대국이 시작됐어요. 지금 입장하세요!"); } } catch (e) {} } }
       if (m.w && !prevW[k]) { prevW[k] = 1; if (!prevW._init) return; if (c.st === "done" && c.champ === me) return; if (m.w === me) toast(m.b ? "<b>" + roundName(R.length * 2) + " 승리!</b> 다음 라운드로 올라가요" : "부전승으로 다음 라운드에 올라가요", "🎉"); else toast(roundName(R.length * 2) + "에서 탈락했어요 · " + esc(m.why || ""), "🥲"); }
     }));
-    if (c.st === "done" && c.champ === me && !prevW[c.id + "champ"]) { prevW[c.id + "champ"] = 1; if (prevW._init) { try { WJ.sfx("win"); WJ.confetti(1.4); } catch (e) {} toast("<b>토너먼트 우승!</b> 상금 +" + F(c.prize || 0) + "준", "🏆"); } }
+    if (c.st === "done" && c.champ === me && !prevW[c.id + "champ"]) { prevW[c.id + "champ"] = 1; if (prevW._init) { try { WJ.sfx("win"); WJ.confetti(1.4); } catch (e) {} toast("<b>토너먼트 우승!</b> 상금 +" + F(c.prize || 0) + "밑", "🏆"); } }
     prevW._init = 1;
   }
   async function boot() {

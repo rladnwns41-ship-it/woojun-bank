@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>밑빠진독저축은행 · 시작하기</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%233182F6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EW%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%233182F6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EM%3C/text%3E%3C/svg%3E">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -49,7 +49,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   </div>
   <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:40px 20px">
     <form onSubmit="{{ submit }}" style="width:100%;max-width:400px;display:flex;flex-direction:column;gap:14px">
-      <span style="width:52px;height:52px;border-radius:16px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800">W</span>
+      <span style="width:52px;height:52px;border-radius:16px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800">M</span>
       <div style="font-size:28px;font-weight:800;line-height:1.35;letter-spacing:-0.8px;margin:10px 0 4px;text-wrap:pretty">밑빠진독저축은행에서<br>나만의 가상 자산 키우기</div>
       <div style="font-size:14px;color:#6B7684;line-height:1.55">주식, 친구들이 만든 코인, 실시간 보드게임까지 즐겨 보세요.</div>
       <input value="{{ gname }}" onInput="{{ setGname }}" maxlength="12" placeholder="게스트 닉네임 (비워두면 자동)" style="height:54px;border-radius:14px;border:0;background:#F2F4F6;color:#191F28;font-size:16px;font-weight:600;padding:0 18px;outline:none;margin-top:8px" style-focus="box-shadow:inset 0 0 0 2px #191F28;background:#fff">
@@ -180,7 +180,7 @@ class Component extends DCLogic {
       namePh: m === "login" ? "닉네임 (예전 계정은 이메일)" : m === "signup" ? "닉네임 (다른 사람에게 보여요)" : "기존 닉네임",
       pwPh: m === "migrate" ? "새로 쓸 비밀번호 (6자 이상)" : "비밀번호 (6자 이상)", pwAuto: m === "login" ? "current-password" : "new-password",
       showPin: m === "migrate",
-      helpText: m === "login" ? "비밀번호를 잊었다면 관리자에게 문의하세요" : m === "signup" ? "닉네임과 비밀번호만 받아요. 이메일·전화번호는 묻지 않아요. 시작 자금 1,000,000준을 드려요." : "기존 닉네임과 PIN을 한 번 확인해 기록과 잔액을 이어가요",
+      helpText: m === "login" ? "비밀번호를 잊었다면 관리자에게 문의하세요" : m === "signup" ? "닉네임과 비밀번호만 받아요. 이메일·전화번호는 묻지 않아요. 시작 자금 1,000,000밑을 드려요." : "기존 닉네임과 PIN을 한 번 확인해 기록과 잔액을 이어가요",
       btn: st.busy ? "처리 중…" : m === "login" ? "로그인" : m === "signup" ? "가입하고 시작하기" : "기존 계정 연결하기",
       gname: st.gname || "", setGname: e => this.setState({ gname: e.target.value }), guestBtn: st.busy ? "처리 중…" : "게스트로 바로 시작",
       migrateLink: m === "migrate" ? "로그인으로 돌아가기" : "예전 PIN 계정이 있어요", toMigrate: () => this.setState({ mode: m === "migrate" ? "login" : "migrate", err: "" }),

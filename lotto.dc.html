@@ -26,21 +26,19 @@ button{font-family:inherit;letter-spacing:inherit}
 <div style="min-height:100vh;display:flex;flex-direction:column">
 <header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #E5E8EB">
   <div style="max-width:1320px;margin:0 auto;height:60px;display:flex;align-items:center;gap:28px;padding:0 20px">
-    <a href="trade.dc.html" style="display:flex;align-items:center;gap:8px;color:#191F28;font-weight:800;font-size:19px;letter-spacing:-0.5px;flex:none"><span style="width:28px;height:28px;border-radius:9px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">W</span>밑빠진독저축은행</a>
+    <a href="trade.dc.html" style="display:flex;align-items:center;gap:8px;color:#191F28;font-weight:800;font-size:19px;letter-spacing:-0.5px;flex:none"><span style="width:28px;height:28px;border-radius:9px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">M</span>밑빠진독저축은행</a>
     <nav style="display:flex;gap:2px;flex:1;overflow-x:auto">
       <a href="trade.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">거래소</a>
       <a href="bank.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">내 계좌</a>
       <a href="games.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">보드게임</a>
       <a href="tournament.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">토너먼트</a>
       <a href="estate.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">부동산</a>
-      <a href="company.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">증권사</a>
       <a href="coin.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">코인</a>
       <a href="ranking.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">랭킹</a>
-      <a href="hack.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">해킹</a>
       <a href="lotto.dc.html" style="padding:8px 14px;border-radius:10px;color:#191F28;font-weight:700;font-size:15px;white-space:nowrap;background:#F2F4F6">복권</a>
     </nav>
     <div style="display:flex;align-items:center;gap:10px;flex:none">
-      <div style="text-align:right;line-height:1.25"><div style="font-size:12px;color:#8B95A1">{{ userName }}님 현금</div><div style="font-weight:800;font-size:16px">{{ cashStr }}준</div></div>
+      <div style="text-align:right;line-height:1.25"><div style="font-size:12px;color:#8B95A1">{{ userName }}님 현금</div><div style="font-weight:800;font-size:16px">{{ cashStr }}밑</div></div>
       <button onClick="{{ logout }}" style="height:34px;padding:0 12px;border-radius:9px;border:0;background:#F2F4F6;color:#4E5968;cursor:pointer;font-size:13px;font-weight:600" style-hover="color:#F04452">로그아웃</button>
     </div>
   </div>
@@ -48,7 +46,7 @@ button{font-family:inherit;letter-spacing:inherit}
 <main style="width:100%;max-width:1120px;margin:0 auto;padding:28px 20px 64px;display:flex;flex-direction:column;gap:14px">
   <div style="padding:0 4px">
     <div style="font-size:28px;font-weight:800;letter-spacing:-0.8px">복권</div>
-    <div style="color:#8B95A1;font-size:15px;margin-top:6px">1장 1만준 · 세 칸이 모두 같으면 당첨이에요. 하루 20장까지.</div>
+    <div style="color:#8B95A1;font-size:15px;margin-top:6px">1장 1만밑 · 세 칸이 모두 같으면 당첨이에요. 하루 20장까지.</div>
   </div>
 
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start">
@@ -56,8 +54,8 @@ button{font-family:inherit;letter-spacing:inherit}
       <section style="background:#fff;border-radius:22px;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
         <div>
           <div style="font-size:14px;color:#8B95A1;font-weight:600">현재 잭팟</div>
-          <div style="font-size:36px;font-weight:800;letter-spacing:-1px;margin-top:4px">{{ potStr }}준</div>
-          <div style="font-size:13px;color:#8B95A1;margin-top:4px">한 장 팔릴 때마다 3,000준씩 쌓여요</div>
+          <div style="font-size:36px;font-weight:800;letter-spacing:-1px;margin-top:4px">{{ potStr }}밑</div>
+          <div style="font-size:13px;color:#8B95A1;margin-top:4px">한 장 팔릴 때마다 3,000밑씩 쌓여요</div>
         </div>
         <div style="text-align:right">
           <div style="font-size:13px;color:#8B95A1">마지막 잭팟</div>
@@ -116,7 +114,7 @@ button{font-family:inherit;letter-spacing:inherit}
 
       <section style="background:#fff;border-radius:22px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">
         <div><div style="font-size:13px;color:#8B95A1">오늘 산 복권</div><div style="font-size:18px;font-weight:800;margin-top:4px">{{ boughtToday }}장</div></div>
-        <div><div style="font-size:13px;color:#8B95A1">누적 당첨금</div><div style="font-size:18px;font-weight:800;margin-top:4px">{{ wonTotal }}준</div></div>
+        <div><div style="font-size:13px;color:#8B95A1">누적 당첨금</div><div style="font-size:18px;font-weight:800;margin-top:4px">{{ wonTotal }}밑</div></div>
       </section>
     </div>
   </div>
@@ -205,28 +203,28 @@ class Component extends DCLogic {
   }
   done() {
     const t = this.state.ticket; if (!t || t.shown) return; this.setState({ ticket: Object.assign({}, t, { shown: true }) });
-    if (t.amt > 0) { WJ.sfx("win"); this.note("<b>" + TIERS.find(x => x.id === t.id).name + " 당첨 +" + WJ.fmt(t.amt) + "준</b>", "🎫"); }
+    if (t.amt > 0) { WJ.sfx("win"); this.note("<b>" + TIERS.find(x => x.id === t.id).name + " 당첨 +" + WJ.fmt(t.amt) + "밑</b>", "🎫"); }
   }
   renderVals() {
     const W = window.WJ, st = this.state, u = st.user || {}, F = n => W ? W.fmt(n) : "0", me = this.my(), t = st.ticket;
     const all = t && t.open.every(Boolean), pending = t && !all, left = LIMIT - me.n;
     const cells = [0, 1, 2].map(i => { const o = t && t.open[i], l = t ? t.f[i] : "";
-      const hit = all && t.id && o; return { label: o ? l : "?", sub: o ? (l === "잭팟" ? "JACKPOT" : "준") : "긁기", locked: !t || o,
+      const hit = all && t.id && o; return { label: o ? l : "?", sub: o ? (l === "잭팟" ? "JACKPOT" : "밑") : "긁기", locked: !t || o,
         aria: o ? l : (i + 1) + "번 칸 긁기", bg: !o ? "#E5E8EB" : hit ? "#191F28" : "#F9FAFB", fg: !o ? "#8B95A1" : hit ? "#FFFFFF" : "#191F28", open: () => this.open(i) }; });
     let resultText = "", resultColor = "#191F28";
     if (pending) resultText = "칸을 눌러 긁어 보세요";
-    else if (all) { if (t.amt > 0) { resultText = TIERS.find(x => x.id === t.id).name + " 당첨 · +" + F(t.amt) + "준"; resultColor = UP; } else { const c = {}; t.f.forEach(x => c[x] = (c[x] || 0) + 1); const two = Object.keys(c).find(k => c[k] === 2); resultText = two ? "아깝다, " + two + " 하나만 더 나왔으면" : "꽝 · 다음 장을 노려 보세요"; resultColor = MU; } }
+    else if (all) { if (t.amt > 0) { resultText = TIERS.find(x => x.id === t.id).name + " 당첨 · +" + F(t.amt) + "밑"; resultColor = UP; } else { const c = {}; t.f.forEach(x => c[x] = (c[x] || 0) + 1); const two = Object.keys(c).find(k => c[k] === 2); resultText = two ? "아깝다, " + two + " 하나만 더 나왔으면" : "꽝 · 다음 장을 노려 보세요"; resultColor = MU; } }
     const canBuy = !st.busy && !pending && left > 0 && (u.cash || 0) >= PRICE;
     const users = st.users, lastRef = st.wins.find(w => w.tier === "jp");
     return {
       userName: u.name || "", cashStr: F(u.cash), logout: () => W && W.logout(),
-      potStr: F(st.pot), lastJp: lastRef ? lastRef.n + " · " + F(lastRef.amt) + "준" : "아직 없음",
+      potStr: F(st.pot), lastJp: lastRef ? lastRef.n + " · " + F(lastRef.amt) + "밑" : "아직 없음",
       cardTitle: t ? "복권 1장" : "복권을 사면 여기 나와요", leftToday: left, cells, resultText, resultColor,
       revealAll: () => { const tt = this.state.ticket; if (!tt) return; WJ.sfx("flip"); this.setState({ ticket: Object.assign({}, tt, { open: [true, true, true] }) }, () => this.done()); },
       noReveal: !pending, revealFg: pending ? "#191F28" : "#B0B8C1",
       buy: this.buy, buyDisabled: !canBuy, buyBg: canBuy ? AC : "#F2F4F6", buyFg: canBuy ? "#FFFFFF" : "#B0B8C1",
-      buyLabel: st.busy ? "사는 중" : left <= 0 ? "오늘 다 샀어요" : (t && !pending ? "한 장 더 · " : "1장 사기 · ") + "10,000준",
-      prizes: [{ name: "잭팟 3개", amount: "잭팟 전액" }].concat(TIERS.slice(1).map(x => ({ name: x.label + " 3개", amount: F(x.amt) + "준" }))),
+      buyLabel: st.busy ? "사는 중" : left <= 0 ? "오늘 다 샀어요" : (t && !pending ? "한 장 더 · " : "1장 사기 · ") + "10,000밑",
+      prizes: [{ name: "잭팟 3개", amount: "잭팟 전액" }].concat(TIERS.slice(1).map(x => ({ name: x.label + " 3개", amount: F(x.amt) + "밑" }))),
       wins: st.wins.map(w => ({ name: (users[w.k] || {}).name || w.n || "?", initial: ((users[w.k] || {}).name || w.n || "?")[0], tier: (TIERS.find(x => x.id === w.tier) || {}).name || "", when: ago(w.ts), amount: F(w.amt), color: w.tier === "jp" ? UP : "#191F28" })),
       noWins: st.wins.length === 0,
       boughtToday: me.n, wonTotal: F(me.won)

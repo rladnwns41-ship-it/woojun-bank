@@ -1,5 +1,5 @@
 // 밑빠진독저축은행 서버 — Render Web Service (Go)
-// 정적 파일을 서빙하고, 돈이 걸린 민감한 작업(우준 화폐 발급·입금, 대출 자동 회수)을
+// 정적 파일을 서빙하고, 돈이 걸린 민감한 작업(화폐 발급·입금, 대출 자동 회수)을
 // Firebase Admin 권한으로 서버에서만 처리한다.
 package main
 
@@ -87,7 +87,7 @@ func main() {
 	mux.HandleFunc("/version", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		w.Header().Set("Cache-Control", "no-store")
-		for _, f := range []string{"tourney.js", "tournament.dc.html", "game-core.js", "wj-ui.js", "company.dc.html", "company-core.js", "coin.dc.html", "estate.html", "trade.dc.html", "bank.dc.html", "games.dc.html", "games-duo.js", "land-catalog.json"} {
+		for _, f := range []string{"tourney.js", "tournament.dc.html", "game-core.js", "wj-ui.js", "coin.dc.html", "estate.html", "trade.dc.html", "bank.dc.html", "games.dc.html", "games-duo.js", "land-catalog.json"} {
 			b, err := os.ReadFile(filepath.Join(root, f))
 			if err != nil {
 				w.Write([]byte(f + "  없음\n"))
@@ -310,7 +310,7 @@ func addFail(id string) {
 	failMu.Unlock()
 }
 
-// ---------- 우준 화폐 ----------
+// ---------- 화폐 ----------
 
 func normCode(s string) (string, bool) {
 	var b strings.Builder
@@ -361,7 +361,7 @@ func handleIssue(ctx context.Context, c caller, body map[string]any) (any, error
 	amount := int64(num(body["amount"]))
 	count := int(num(body["count"]))
 	if amount < 1000 || amount > maxAmount {
-		return nil, errors.New("금액은 1,000준 ~ 1억 준이에요")
+		return nil, errors.New("금액은 1,000밑 ~ 1억 밑이에요")
 	}
 	if count < 1 || count > maxIssue {
 		return nil, errors.New("한 번에 1~50장까지 발급할 수 있어요")
@@ -483,7 +483,7 @@ func handleRedeem(ctx context.Context, c caller, body map[string]any) (any, erro
 		_ = ref.Child("usedBy").Delete(ctx)
 		return nil, errors.New("교환하지 못했어요. 코드는 그대로 쓸 수 있어요")
 	}
-	_, _ = dbC.NewRef("history/"+c.Key).Push(ctx, map[string]any{"type": "atm", "amount": amount, "text": "우준 화폐 교환 · 액면 " + itoa(face) + "준 + 보너스 " + itoa(bonus) + "준", "ts": time.Now().UnixMilli()})
+	_, _ = dbC.NewRef("history/"+c.Key).Push(ctx, map[string]any{"type": "atm", "amount": amount, "text": "화폐 교환 · 액면 " + itoa(face) + "밑 + 보너스 " + itoa(bonus) + "밑", "ts": time.Now().UnixMilli()})
 	log.Printf("redeem %v by %s", amount, c.Key)
 	return map[string]any{"amount": amount, "face": face, "bonus": bonus}, nil
 }
@@ -558,7 +558,7 @@ func sweepLoans() {
 			return x, nil
 		})
 		if err == nil && (paid > 0 || added > 0) {
-			_, _ = dbC.NewRef("history/"+key).Push(ctx, map[string]any{"type": "autorepay", "amount": -paid, "text": "대출 기한 초과 · 연체 이자 " + itoa(added) + "준 · 자동 상환 " + itoa(paid) + "준", "ts": now})
+			_, _ = dbC.NewRef("history/"+key).Push(ctx, map[string]any{"type": "autorepay", "amount": -paid, "text": "대출 기한 초과 · 연체 이자 " + itoa(added) + "밑 · 자동 상환 " + itoa(paid) + "밑", "ts": now})
 		}
 	}
 }

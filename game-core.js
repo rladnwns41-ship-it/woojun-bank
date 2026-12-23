@@ -34,7 +34,7 @@
   }
   const DID = deviceId();
   // ---------- 부계 방지: 기기 지문 (쿠키를 지워도 같은 값) ----------
-  const FP = (() => { try { const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = 220; c.height = 30; x.textBaseline = "top"; x.font = "16px Arial"; x.fillStyle = "#f60"; x.fillRect(100, 1, 60, 20); x.fillStyle = "#069"; x.fillText("WJ bank ✓ 우준", 2, 4);
+  const FP = (() => { try { const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = 220; c.height = 30; x.textBaseline = "top"; x.font = "16px Arial"; x.fillStyle = "#f60"; x.fillRect(100, 1, 60, 20); x.fillStyle = "#069"; /* 화면에 안 보이는 지문 계산용 글자. 바꾸면 기존 기기 지문이 모두 달라진다 */ x.fillText("WJ bank ✓ 우준", 2, 4);
     const raw = [navigator.userAgent, navigator.language, (navigator.languages || []).join(","), Intl.DateTimeFormat().resolvedOptions().timeZone, screen.width + "x" + screen.height + "x" + screen.colorDepth, navigator.hardwareConcurrency, navigator.deviceMemory, navigator.platform, navigator.maxTouchPoints, c.toDataURL()].join("|");
     let h1 = 0x811c9dc5, h2 = 0x1234567; for (let i = 0; i < raw.length; i++) { const ch = raw.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 16777619); h2 = Math.imul(h2 ^ ch, 2246822519); }
     return "f" + (h1 >>> 0).toString(36) + (h2 >>> 0).toString(36); } catch (e) { return "f0"; } })();
@@ -117,6 +117,9 @@
     if (!r.ok || !j || typeof j !== "object" || j.error) throw new Error((j && j.error) || "요청 실패 (" + r.status + ")");
     return j;
   }
+  // 이름·화폐 단위를 바꾸기 전에 저장된 거래 기록을 지금 이름으로 보여 준다 (DB 값은 그대로)
+  const OLD_NAMES = { "전자": "텅텅", "반도체": "구멍", "백화점": "텅장", "라면": "퉁퉁", "모터스": "덜컹", "메디": "콩닥", "화학": "부글", "중공업": "뚝딱", "텔레콤": "뚝뚝", "코인": "항아리", "은행": "밑빠진독저축", "공인중개사": "밑빠진" };
+  function relabel(s) { return String(s == null ? "" : s).replace(/우준(전자|반도체|백화점|라면|모터스|메디|화학|중공업|텔레콤|코인|은행|공인중개사)/g, (m, k) => OLD_NAMES[k] + k).replace(/우준 (?=화폐|슬롯|비상금)/g, "").replace(/([\d만억] ?)준(?![비서])/g, "$1밑"); }
   // ---------- 게스트 ----------
   async function guestLogin() {
     await ready; const ow = await deviceOwner(); if (ow && ow.k) throw new Error("이 브라우저에는 이미 " + (ow.n || "다른") + " 계정이 있어요. 그 계정으로 로그인하세요"); const cred = await _auth.signInAnonymously(); const k = cred.user.uid;
@@ -129,17 +132,17 @@
   // ---------- stocks ----------
   const SECTORS = ["전체", "IT·전자", "금융", "유통", "식품", "자동차", "바이오", "엔터·게임", "에너지·화학", "중공업", "통신", "코인·테마"];
   const RAW = {
-    "IT·전자": ["우준전자", "우준반도체", "도윤테크", "하늘소프트", "별빛디스플레이", "민준모바일", "서연AI", "코딩랩스"],
+    "IT·전자": ["텅텅전자", "구멍반도체", "도윤테크", "하늘소프트", "별빛디스플레이", "민준모바일", "서연AI", "코딩랩스"],
     "금융": ["밑빠진독저축은행", "도윤증권", "지호캐피탈", "하은생명", "바다카드"],
-    "유통": ["도윤마트", "우준백화점", "편의24", "시우홈쇼핑", "새벽배송"],
-    "식품": ["맛나식품", "우준라면", "달콤제과", "지우치킨", "초록음료", "한입베이커리"],
-    "자동차": ["우준모터스", "질주오토", "번개배터리", "도윤타이어"],
-    "바이오": ["생명바이오", "하은제약", "지안헬스", "우준메디"],
+    "유통": ["도윤마트", "텅장백화점", "편의24", "시우홈쇼핑", "새벽배송"],
+    "식품": ["맛나식품", "퉁퉁라면", "달콤제과", "지우치킨", "초록음료", "한입베이커리"],
+    "자동차": ["덜컹모터스", "질주오토", "번개배터리", "도윤타이어"],
+    "바이오": ["생명바이오", "하은제약", "지안헬스", "콩닥메디"],
     "엔터·게임": ["별빛엔터", "도파민게임즈", "픽셀스튜디오", "우주웹툰", "하이라이브"],
-    "에너지·화학": ["태양에너지", "우준화학", "수소파워", "바람풍력"],
-    "중공업": ["도윤건설", "우준중공업", "강철조선", "하늘항공"],
-    "통신": ["우준텔레콤", "번개5G"],
-    "코인·테마": ["도지랑코인", "문샷코인", "김치코인", "로켓밈", "우준코인", "하이퍼토큰", "개미코인", "떡상코인"]
+    "에너지·화학": ["태양에너지", "부글화학", "수소파워", "바람풍력"],
+    "중공업": ["도윤건설", "뚝딱중공업", "강철조선", "하늘항공"],
+    "통신": ["뚝뚝텔레콤", "번개5G"],
+    "코인·테마": ["도지랑코인", "문샷코인", "김치코인", "로켓밈", "항아리코인", "하이퍼토큰", "개미코인", "떡상코인"]
   };
   const VOL = { "IT·전자": 0.9, "금융": 0.6, "유통": 0.7, "식품": 0.65, "자동차": 0.95, "바이오": 1.4, "엔터·게임": 1.25, "에너지·화학": 1.0, "중공업": 0.8, "통신": 0.55, "코인·테마": 2.1 };
 
@@ -231,15 +234,11 @@
     if (!at && CONFIG.market === "closed") return false;
     return !closedDay(Math.floor(((at || new Date()).getTime() / 1000 + 32400) / 86400));
   }
-  // 해킹: 한국 시간 월(1)·수(3)요일에만
-  const kstWeekday = () => new Date(Math.floor((Date.now() / 1000 + 32400) / 86400) * 86400000).getUTCDay();
-  // 관리자 설정 (config): hackEnabled, tax { sell, gain }
-  const CONFIG = { hackEnabled: true, openDays: {} };
-  ready.then(db => db.ref("config").on("value", s => { const c = s.val() || {}; CONFIG.tabs = c.tabs || {}; CONFIG.market = c.market || ""; const od = JSON.stringify(c.openDays || {}); if (od !== CONFIG._od) { CONFIG._od = od; CONFIG.openDays = OPEN_DAYS = c.openDays || {}; Object.keys(bandCache).forEach(k => delete bandCache[k]); Object.keys(rawOpen).forEach(k => delete rawOpen[k]); } CONFIG.hackEnabled = c.hackEnabled !== false && CONFIG.tabs.hack !== false; const t = c.tax || {}; TAX.sell = Number.isFinite(t.sell) ? t.sell : 0.003; TAX.gain = Number.isFinite(t.gain) ? t.gain : 0.15; TAX.buy = Number.isFinite(t.buy) ? t.buy : 0.003; CONFIG.loaded = true; try { window.dispatchEvent(new Event("wj-config")); } catch (e) {} }, () => {}));
-  const hackDisabled = () => !CONFIG.hackEnabled;
-  // 탭 켜짐 여부: trade · bank · games · coin · ranking · hack
+  // 관리자 설정 (config): tabs, market, tax { sell, gain }
+  const CONFIG = { openDays: {} };
+  ready.then(db => db.ref("config").on("value", s => { const c = s.val() || {}; CONFIG.tabs = c.tabs || {}; CONFIG.market = c.market || ""; const od = JSON.stringify(c.openDays || {}); if (od !== CONFIG._od) { CONFIG._od = od; CONFIG.openDays = OPEN_DAYS = c.openDays || {}; Object.keys(bandCache).forEach(k => delete bandCache[k]); Object.keys(rawOpen).forEach(k => delete rawOpen[k]); } const t = c.tax || {}; TAX.sell = Number.isFinite(t.sell) ? t.sell : 0.003; TAX.gain = Number.isFinite(t.gain) ? t.gain : 0.15; TAX.buy = Number.isFinite(t.buy) ? t.buy : 0.003; CONFIG.loaded = true; try { window.dispatchEvent(new Event("wj-config")); } catch (e) {} }, () => {}));
+  // 탭 켜짐 여부: trade · bank · games · coin · ranking · lotto
   const tabOn = key => !CONFIG.tabs || CONFIG.tabs[key] !== false;
-  const hackOpen = () => CONFIG.hackEnabled && [1, 3].includes(kstWeekday());
   // 세금: 매도 금액의 0.2% 거래세 + 수익의 10% 양도소득세
   // 기본값. 관리자 설정(config/tax)이 있으면 그 값으로 바뀐다. buy = 매수 수수료
   const TAX = { sell: 0.003, gain: 0.15, buy: 0.003 };
@@ -268,13 +267,13 @@
   const pct = (n) => (n > 0 ? "+" : "") + (n || 0).toFixed(2) + "%";
   function holdingsValue(u, t) { let v = 0; const h = (u && u.holdings) || {}; for (const k in h) v += (h[k].q || 0) * price(+k.slice(1), t); return v; }
   function netWorth(u, t) { return (u.cash || 0) + holdingsValue(u, t) - (u.loan || 0) - (u.yLoan || 0); }
-  // 청년 대출: 가입 7일 이내 + 순자산 500만준 미만이면 한 번, 최대 300만준을 이자 없이 7일. 기한을 넘기면 일반 대출로 넘어가 연체 이자가 붙는다
+  // 청년 대출: 가입 7일 이내 + 순자산 500만밑 미만이면 한 번, 최대 300만밑을 이자 없이 7일. 기한을 넘기면 일반 대출로 넘어가 연체 이자가 붙는다
   const YOUTH = { days: 7, maxNet: 5e6, max: 3e6, term: 7 * 864e5 };
   function youthState(u, t) { u = u || {}; const age = Date.now() - (u.createdAt || 0), nw = (u.cash || 0) + holdingsValue(u, t || Date.now()) - (u.loan || 0) - (u.yLoan || 0);
     if (u.yLoan > 0) return { ok: false, has: true, why: "청년 대출 이용 중" };
     if (u.yUsed) return { ok: false, why: "청년 대출은 한 번만 받을 수 있어요" };
     if (!u.createdAt || age > YOUTH.days * 864e5) return { ok: false, why: "가입 " + YOUTH.days + "일 이내만 받을 수 있어요" };
-    if (nw >= YOUTH.maxNet) return { ok: false, why: "순자산 " + (YOUTH.maxNet / 1e4) + "만준 미만만 받을 수 있어요" };
+    if (nw >= YOUTH.maxNet) return { ok: false, why: "순자산 " + (YOUTH.maxNet / 1e4) + "만밑 미만만 받을 수 있어요" };
     return { ok: true, left: YOUTH.days * 864e5 - age }; }
 
   // ---------- 보이지 않는 균형 조절: 가난할수록 보상 ↑, 부자일수록 ↓ ----------
@@ -283,8 +282,6 @@
   function eqMul(U, k, t) { const w = eqTableOf(U, t == null ? now() : t), v = w.nets[k] || w.median; return Math.min(1.6, Math.max(0.6, Math.sqrt(w.median / v))); }
   // 양도세 배율 0.7 ~ 1.5 (부자일수록 높음)
   function eqTax(U, k, t) { const w = eqTableOf(U, t == null ? now() : t), v = w.nets[k] || w.median; return Math.min(1.5, Math.max(0.7, Math.sqrt(v / w.median))); }
-  // 해킹 확률 보정 −10%p ~ +10%p (나보다 부자를 털 때 유리)
-  function eqHack(U, me, target, t) { const w = eqTableOf(U, t == null ? now() : t), a = w.nets[me] || w.median, b = w.nets[target] || w.median; return Math.min(0.1, Math.max(-0.1, 0.06 * Math.log2(b / a))); }
   let eqCache = null, eqAt = 0;
   async function boost(k) { if (!eqCache || Date.now() - eqAt > 180000) { const db = await ready; eqCache = (await db.ref("users").once("value")).val() || {}; eqAt = Date.now(); } return eqMul(eqCache, k); }
   function uid() { return _auth && _auth.currentUser ? _accountKey : null; }
@@ -334,8 +331,8 @@
       return x;
     });
     if (r.committed && (paid || added)) {
-      log(u, "autorepay", { amount: -paid, text: "대출 기한 초과 · 연체 이자 " + fmt(added) + "준 · 자동 상환 " + fmt(paid) + "준" });
-      const msg = "대출 기한이 지나 <b>" + fmt(paid) + "준</b>이 자동으로 빠져나갔어요" + (added ? " (연체 이자 " + fmt(added) + "준)" : "");
+      log(u, "autorepay", { amount: -paid, text: "대출 기한 초과 · 연체 이자 " + fmt(added) + "밑 · 자동 상환 " + fmt(paid) + "밑" });
+      const msg = "대출 기한이 지나 <b>" + fmt(paid) + "밑</b>이 자동으로 빠져나갔어요" + (added ? " (연체 이자 " + fmt(added) + "밑)" : "");
       const t = () => { try { WJUI.toast(msg, { icon: "🏦", html: true }); } catch (e) {} };
       setTimeout(t, 1200);
     }
@@ -387,7 +384,7 @@
   }
 
   const NPCN = ["도윤", "서준", "하은", "지호", "민서", "예준", "수아", "시우", "지안", "하준", "유나", "건우", "서연", "우진", "채원", "현우", "다은", "준서", "소율", "태윤", "개미왕", "존버맨", "풀매수", "떡상기원", "한강물", "영끌러"];
-  const GN = ["로켓 크래시", "우준 슬롯", "지뢰찾기", "플링코", "바카라", "룰렛", "다이스", "림보", "블랙잭", "타워 오르기", "치킨 로드", "행운의 휠", "경마", "키노"];
+  const GN = ["로켓 크래시", "럭키 슬롯", "지뢰찾기", "플링코", "바카라", "룰렛", "다이스", "림보", "블랙잭", "타워 오르기", "치킨 로드", "행운의 휠", "경마", "키노"];
   function npcAt(k) { const a = h2(777, k), b = h2(778, k), c = h2(779, k); const m = a < 0.45 ? 0 : a < 0.8 ? 1.2 + b * 1.5 : a < 0.96 ? 3 + b * 12 : 20 + b * 180; return { n: NPCN[Math.floor(c * NPCN.length)] + (Math.floor(b * 90) + 10), g: GN[Math.floor(h2(780, k) * GN.length)], b: [10000, 20000, 50000, 100000, 300000, 500000, 1000000][Math.floor(h2(781, k) * 7)], m: Math.round(m * 100) / 100, ts: k * 1300, npc: true }; }
   function npcFeed(n) { const k = Math.floor(Date.now() / 1300); const o = []; for (let j = 0; j < n; j++) o.push(npcAt(k - j)); return o; }
   // 접속 중: 30초마다 하트비트(t). 90초 넘게 소식 없는 항목은 꺼진 것으로 보고 숫자에서 빼고, 5분 넘으면 지운다
@@ -404,7 +401,7 @@
     setInterval(beat, 30000); document.addEventListener("visibilitychange", () => { if (!document.hidden) beat(); });
     db.ref("online").once("value").then(o => { const v = o.val() || {}, t = srvNow(); Object.keys(v).forEach(k => { if (k !== u && (!v[k] || !v[k].t || t - v[k].t > 300000)) db.ref("online/" + k).remove().catch(() => {}); }); }).catch(() => {});
   }
-  window.WJ = { eqMul, eqTax, eqHack, boost, tabOn, MIN_HOLD, FP, deviceOwner, isGuestOwner, claimDevice, isLinked, CONFIG, hackDisabled, TAX, taxOf, hackOpen, kstWeekday, LIMIT, limitState, limits, prevClose, DID, api, guestLogin, isGuest, collectLoan, LOAN_TERM, LOAN_PENALTY, npcFeed, presence, liveOnline, onlineCount, JP0: 10000000, hk: (i) => "s" + i, ready, authReady, auth: () => _auth, activateAccount, setAccountKey, db: () => _db, STOCKS, SECTORS, price, now, open, change, marketOpen, marketStatus, news, fmt, signed, pct, holdingsValue, netWorth, uid, requireUser, logout, keyOf, addCash, log, sfx, confetti, START_CASH: 1000000, LOAN_LIMIT: 5000000, LOAN_FEE: 0.1, YOUTH, youthState, stockAt: i => STOCKS[i] || { i, name: "?", code: "-", sector: "" } };
+  window.WJ = { eqMul, eqTax, boost, tabOn, MIN_HOLD, FP, deviceOwner, isGuestOwner, claimDevice, isLinked, CONFIG, TAX, taxOf, relabel, LIMIT, limitState, limits, prevClose, DID, api, guestLogin, isGuest, collectLoan, LOAN_TERM, LOAN_PENALTY, npcFeed, presence, liveOnline, onlineCount, JP0: 10000000, hk: (i) => "s" + i, ready, authReady, auth: () => _auth, activateAccount, setAccountKey, db: () => _db, STOCKS, SECTORS, price, now, open, change, marketOpen, marketStatus, news, fmt, signed, pct, holdingsValue, netWorth, uid, requireUser, logout, keyOf, addCash, log, sfx, confetti, START_CASH: 1000000, LOAN_LIMIT: 5000000, LOAN_FEE: 0.1, YOUTH, youthState, stockAt: i => STOCKS[i] || { i, name: "?", code: "-", sector: "" } };
   // 모든 탭 + 관리자에서 같은 실시간 이벤트를 표시한다.
   load("live-event.js?v=20261022-left-window").catch(e => console.warn("이벤트 UI를 불러오지 못했어요", e));
 })();

@@ -1,4 +1,4 @@
-// 우준 물리 엔진 — 결정적(deterministic) 2D 원형 강체 시뮬레이션 + 애니메이션 도우미
+// 물리 엔진 — 결정적(deterministic) 2D 원형 강체 시뮬레이션 + 애니메이션 도우미
 // 같은 입력이면 어느 브라우저에서도 같은 결과가 나오도록 + - * / sqrt 만 쓴다.
 (function () {
   if (window.Phys) return;

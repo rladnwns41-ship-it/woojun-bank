@@ -7,7 +7,7 @@ import (
 )
 
 func landFixture() map[string]any {
-	return map[string]any{"users": map[string]any{"a": map[string]any{"name": "우준", "cash": int64(1000000000)}, "b": map[string]any{"name": "민서", "cash": int64(1000000000)}}, "estate": map[string]any{"land": map[string]any{}}, "other": map[string]any{"keep": true}}
+	return map[string]any{"users": map[string]any{"a": map[string]any{"name": "민수", "cash": int64(1000000000)}, "b": map[string]any{"name": "민서", "cash": int64(1000000000)}}, "estate": map[string]any{"land": map[string]any{}}, "other": map[string]any{"keep": true}}
 }
 func landIDs() []string { return []string{"90_40", "90_41"} }
 func request(action string, ids []string, n string) landRequest {

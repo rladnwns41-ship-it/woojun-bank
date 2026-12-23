@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>밑빠진독저축은행 · 내 계좌</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%233182F6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EW%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%233182F6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EM%3C/text%3E%3C/svg%3E">
 <script src="./support.js"></script>
 </head>
 <body>
@@ -36,17 +36,15 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 <div style="min-height:100vh;display:flex;flex-direction:column">
 <header style="position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid #E5E8EB">
   <div style="max-width:1320px;margin:0 auto;height:60px;display:flex;align-items:center;gap:28px;padding:0 20px">
-    <a href="trade.dc.html" style="display:flex;align-items:center;gap:8px;color:#191F28;font-weight:800;font-size:19px;letter-spacing:-0.5px;flex:none"><span style="width:28px;height:28px;border-radius:9px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">W</span>밑빠진독저축은행</a>
+    <a href="trade.dc.html" style="display:flex;align-items:center;gap:8px;color:#191F28;font-weight:800;font-size:19px;letter-spacing:-0.5px;flex:none"><span style="width:28px;height:28px;border-radius:9px;background:#3182F6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800">M</span>밑빠진독저축은행</a>
     <nav style="display:flex;gap:2px;flex:1;overflow-x:auto">
       <a href="trade.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">거래소</a>
       <a href="bank.dc.html" style="padding:8px 14px;border-radius:10px;color:#191F28;font-weight:700;font-size:15px;white-space:nowrap;background:#F2F4F6">내 계좌</a>
       <a href="games.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">보드게임</a>
       <a href="tournament.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">토너먼트</a>
       <a href="estate.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">부동산</a>
-      <a href="company.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">증권사</a>
       <a href="coin.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">코인</a>
       <a href="ranking.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">랭킹</a>
-      <a href="hack.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">해킹</a>
       <a href="lotto.dc.html" style="padding:8px 14px;border-radius:10px;color:#6B7684;font-weight:600;font-size:15px;white-space:nowrap" style-hover="background:#F2F4F6;color:#191F28">복권</a>
     </nav>
     <button onClick="{{ logout }}" style="height:34px;padding:0 12px;border-radius:9px;border:0;background:#F2F4F6;color:#4E5968;cursor:pointer;font-size:13px;font-weight:600;flex:none" style-hover="color:#F04452">로그아웃</button>
@@ -54,12 +52,12 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 </header>
   <main style="flex:1;width:100%;max-width:1040px;margin:0 auto;padding:24px 20px 64px;display:flex;flex-direction:column;gap:14px">
     <div style="background:#fff;border-radius:22px;padding:28px">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ notRenaming }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;color:#4E5968;font-weight:600">{{ userName }}님의 우준통장</span><button onClick="{{ startRename }}" style="height:26px;padding:0 10px;border:0;border-radius:13px;background:#F2F4F6;color:#4E5968;font-size:12px;font-weight:700;cursor:pointer">{{ renameLabel }}</button></sc-if><sc-if value="{{ renaming }}" hint-placeholder-val="{{ false }}"><input value="{{ newName }}" onInput="{{ setNewName }}" onKeyDown="{{ renameKey }}" maxlength="12" placeholder="새 닉네임" style="height:34px;width:160px;border:1px solid #E5E8EB;border-radius:10px;padding:0 10px;font-size:14px;font-weight:700;outline:none;background:#F9FAFB"><button onClick="{{ saveRename }}" style="height:34px;padding:0 12px;border:0;border-radius:10px;background:#3182F6;color:#fff;font-size:13px;font-weight:700;cursor:pointer">저장</button><button onClick="{{ cancelRename }}" style="height:34px;padding:0 10px;border:0;border-radius:10px;background:#F2F4F6;color:#4E5968;font-size:13px;font-weight:700;cursor:pointer">취소</button><span style="font-size:12px;color:#8B95A1">{{ renameNote }}</span></sc-if></div><div style="font-size:13px;color:#8B95A1;font-weight:600">밑빠진독저축은행 {{ acctNo }}</div></div>
-      <div style="font-weight:800;font-size:clamp(34px,6vw,48px);letter-spacing:-1.5px;line-height:1.2;margin-top:6px">{{ cashStr }}준</div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><sc-if value="{{ notRenaming }}" hint-placeholder-val="{{ true }}"><span style="font-size:15px;color:#4E5968;font-weight:600">{{ userName }}님의 밑빠진통장</span><button onClick="{{ startRename }}" style="height:26px;padding:0 10px;border:0;border-radius:13px;background:#F2F4F6;color:#4E5968;font-size:12px;font-weight:700;cursor:pointer">{{ renameLabel }}</button></sc-if><sc-if value="{{ renaming }}" hint-placeholder-val="{{ false }}"><input value="{{ newName }}" onInput="{{ setNewName }}" onKeyDown="{{ renameKey }}" maxlength="12" placeholder="새 닉네임" style="height:34px;width:160px;border:1px solid #E5E8EB;border-radius:10px;padding:0 10px;font-size:14px;font-weight:700;outline:none;background:#F9FAFB"><button onClick="{{ saveRename }}" style="height:34px;padding:0 12px;border:0;border-radius:10px;background:#3182F6;color:#fff;font-size:13px;font-weight:700;cursor:pointer">저장</button><button onClick="{{ cancelRename }}" style="height:34px;padding:0 10px;border:0;border-radius:10px;background:#F2F4F6;color:#4E5968;font-size:13px;font-weight:700;cursor:pointer">취소</button><span style="font-size:12px;color:#8B95A1">{{ renameNote }}</span></sc-if></div><div style="font-size:13px;color:#8B95A1;font-weight:600">밑빠진독저축은행 {{ acctNo }}</div></div>
+      <div style="font-weight:800;font-size:clamp(34px,6vw,48px);letter-spacing:-1.5px;line-height:1.2;margin-top:6px">{{ cashStr }}밑</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
-        <div style="flex:1 1 140px;background:#F9FAFB;border-radius:16px;padding:14px 16px"><div style="font-size:13px;color:#8B95A1">주식 평가액</div><div style="font-weight:700;font-size:17px;margin-top:3px">{{ stockStr }}준</div></div>
-        <div style="flex:1 1 140px;background:#F9FAFB;border-radius:16px;padding:14px 16px"><div style="font-size:13px;color:#8B95A1">대출 잔액</div><div style="font-weight:700;font-size:17px;margin-top:3px;color:#F04452">{{ loanStr }}준</div></div>
-        <div style="flex:1 1 140px;background:#F9FAFB;border-radius:16px;padding:14px 16px"><div style="font-size:13px;color:#8B95A1">순자산</div><div style="font-weight:700;font-size:17px;margin-top:3px">{{ netStr }}준</div></div>
+        <div style="flex:1 1 140px;background:#F9FAFB;border-radius:16px;padding:14px 16px"><div style="font-size:13px;color:#8B95A1">주식 평가액</div><div style="font-weight:700;font-size:17px;margin-top:3px">{{ stockStr }}밑</div></div>
+        <div style="flex:1 1 140px;background:#F9FAFB;border-radius:16px;padding:14px 16px"><div style="font-size:13px;color:#8B95A1">대출 잔액</div><div style="font-weight:700;font-size:17px;margin-top:3px;color:#F04452">{{ loanStr }}밑</div></div>
+        <div style="flex:1 1 140px;background:#F9FAFB;border-radius:16px;padding:14px 16px"><div style="font-size:13px;color:#8B95A1">순자산</div><div style="font-weight:700;font-size:17px;margin-top:3px">{{ netStr }}밑</div></div>
       </div>
       <div style="margin-top:22px">
         <div style="display:flex;justify-content:space-between;font-size:13px;color:#8B95A1;margin-bottom:8px"><span>자산 구성</span><span>현금 {{ cashW }} · 주식 {{ stockW }}</span></div>
@@ -116,27 +114,27 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
         <sc-if value="{{ isLoan }}" hint-placeholder-val="{{ false }}">
           <div style="border-radius:18px;padding:18px;background:{{ yBg }};display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div style="font-size:18px;font-weight:800;color:#191F28">청년 대출 · 이자 0%</div><span style="font-size:12px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fff;color:{{ yTagFg }}">{{ yTag }}</span></div>
-            <div style="font-size:14px;color:#4E5968;line-height:1.55">가입 7일 이내, 순자산 500만준 미만인 새내기에게 한 번만 최대 300만준을 이자 없이 빌려줘요. 7일 안에 갚으면 끝, 넘기면 일반 대출로 넘어가서 연체 이자가 붙어요.</div>
-            <sc-if value="{{ yHas }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#191F28"><span>청년 대출 잔액 {{ yLoanStr }}준</span><span style="color:{{ yDueFg }}">{{ yDueStr }}</span></div></sc-if>
+            <div style="font-size:14px;color:#4E5968;line-height:1.55">가입 7일 이내, 순자산 500만밑 미만인 새내기에게 한 번만 최대 300만밑을 이자 없이 빌려줘요. 7일 안에 갚으면 끝, 넘기면 일반 대출로 넘어가서 연체 이자가 붙어요.</div>
+            <sc-if value="{{ yHas }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;color:#191F28"><span>청년 대출 잔액 {{ yLoanStr }}밑</span><span style="color:{{ yDueFg }}">{{ yDueStr }}</span></div></sc-if>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               <sc-if value="{{ yCan }}" hint-placeholder-val="{{ false }}"><button onClick="{{ yBorrow }}" style="flex:1 1 160px;height:44px;border:0;border-radius:12px;background:#3182F6;color:#fff;font-size:14px;font-weight:800;cursor:pointer">{{ yBorrowLabel }}</button></sc-if>
               <sc-if value="{{ yHas }}" hint-placeholder-val="{{ false }}"><button onClick="{{ yRepay }}" style="flex:1 1 160px;height:44px;border:0;border-radius:12px;background:#191F28;color:#fff;font-size:14px;font-weight:800;cursor:pointer">{{ yRepayLabel }}</button></sc-if>
             </div>
           </div>
-          <div><div style="font-size:22px;font-weight:800">우준 비상금 대출</div><div style="font-size:15px;color:#8B95A1;margin-top:6px;line-height:1.55">빌린 금액의 10%가 수수료로 붙어요. 한도 {{ loanLimit }}준. 처음 빌린 날부터 3일 안에 갚아야 하고, 다 갚기 전에는 더 빌릴 수 없어요. 기한이 지나면 하루마다 5% 연체 이자가 붙고, 가진 현금에서 자동으로 빠져나가요.</div></div>
+          <div><div style="font-size:22px;font-weight:800">비상금 대출</div><div style="font-size:15px;color:#8B95A1;margin-top:6px;line-height:1.55">빌린 금액의 10%가 수수료로 붙어요. 한도 {{ loanLimit }}밑. 처음 빌린 날부터 3일 안에 갚아야 하고, 다 갚기 전에는 더 빌릴 수 없어요. 기한이 지나면 하루마다 5% 연체 이자가 붙고, 가진 현금에서 자동으로 빠져나가요.</div></div>
           <sc-if value="{{ hasDue }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:{{ dueBg }}"><span style="font-size:14px;font-weight:700;color:{{ dueFg }}">{{ dueLabel }}</span><span style="font-size:13px;color:{{ dueFg }}">{{ dueDate }}</span></div></sc-if>
           <div style="display:grid;grid-template-columns:1fr 1fr;background:#F2F4F6;border-radius:12px;padding:4px;gap:4px">
             <button onClick="{{ loanBorrow }}" style="height:40px;border:0;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;background:{{ borrowBg }};color:{{ borrowFg }}">빌리기</button>
             <button onClick="{{ loanRepay }}" style="height:40px;border:0;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;background:{{ repayBg }};color:{{ repayFg }}">갚기</button>
           </div>
           <div style="display:flex;flex-direction:column;gap:8px">
-            <div style="display:flex;justify-content:space-between;font-size:14px;color:#8B95A1"><span>현재 대출</span><span style="color:#F04452;font-weight:700">{{ loanStr }}준</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:14px;color:#8B95A1"><span>현재 대출</span><span style="color:#F04452;font-weight:700">{{ loanStr }}밑</span></div>
             <div style="height:8px;border-radius:6px;background:#F2F4F6;overflow:hidden"><div style="height:100%;border-radius:6px;background:#F04452;width:{{ loanPctW }}"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:13px;color:#B0B8C1"><span>남은 한도 {{ loanLeft }}준</span><span>{{ loanPctW }}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;color:#B0B8C1"><span>남은 한도 {{ loanLeft }}밑</span><span>{{ loanPctW }}</span></div>
           </div>
         </sc-if>
         <sc-if value="{{ isAtm }}" hint-placeholder-val="{{ false }}">
-          <div><div style="font-size:22px;font-weight:800">우준 화폐 교환</div><div style="font-size:15px;color:#8B95A1;margin-top:6px;line-height:1.55">관리자에게 받은 우준 화폐의 코드를 입력하면 액면가보다 5% 더 쳐서 계좌 돈으로 바꿔 드려요. 코드는 한 번만 쓸 수 있어요.</div></div>
+          <div><div style="font-size:22px;font-weight:800">화폐 교환</div><div style="font-size:15px;color:#8B95A1;margin-top:6px;line-height:1.55">관리자에게 받은 화폐의 코드를 입력하면 액면가보다 5% 더 쳐서 계좌 돈으로 바꿔 드려요. 코드는 한 번만 쓸 수 있어요.</div></div>
           <div style="background:#191F28;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:14px">
             <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:700;color:#B0B8C1">WOOJUN ATM</span><span style="font-size:12px;font-weight:800;color:#4FD18B">+5% 보너스</span></div>
             <input value="{{ atmCode }}" onInput="{{ setAtmCode }}" onKeyDown="{{ atmKey }}" placeholder="WJ-XXXX-XXXX-XXXX" maxlength="17" autocomplete="off" spellcheck="false" aria-label="화폐 코드" style="height:60px;border:0;border-radius:14px;background:#2B3340;color:#fff;font:800 22px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;text-align:center;outline:none;text-transform:uppercase">
@@ -151,7 +149,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
               <div style="display:flex;align-items:center;gap:14px;padding:12px 8px">
                 <div class="history-badge" title="{{ h.tag }}" aria-label="{{ h.tag }}"><span>{{ h.badgeText }}</span></div>
                 <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600">{{ h.text }}</div><div style="font-size:13px;color:#8B95A1">{{ h.time }}</div></div>
-                <div style="font-weight:700;font-size:15px;color:{{ h.color }}">{{ h.amount }}준</div>
+                <div style="font-weight:700;font-size:15px;color:{{ h.color }}">{{ h.amount }}밑</div>
               </div>
             </sc-for>
             <sc-if value="{{ historyEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:16px 8px;color:#8B95A1;font-size:15px">아직 내역이 없어요</div></sc-if>
@@ -161,7 +159,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
           <div style="display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;align-items:baseline;gap:6px;border-bottom:2px solid #3182F6;padding-bottom:8px">
               <input value="{{ amountStr }}" onInput="{{ setAmount }}" inputmode="numeric" placeholder="금액 입력" style="flex:1;min-width:0;height:56px;border:0;background:transparent;color:#191F28;font-size:34px;font-weight:800;outline:none;letter-spacing:-1px">
-              <span style="color:#191F28;font-size:26px;font-weight:800">준</span>
+              <span style="color:#191F28;font-size:26px;font-weight:800">밑</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <sc-for list="{{ quick }}" as="c" hint-placeholder-count="5">
@@ -199,7 +197,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
       </aside>
     </div>
     <div style="background:#fff;border-radius:22px;padding:24px 26px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:19px;font-weight:800">보유 종목</div><div style="font-size:13px;color:#8B95A1">{{ holdCount }}종목 · 평가손익 <b style="color:{{ unrealColor }}">{{ unrealStr }}준</b></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:19px;font-weight:800">보유 종목</div><div style="font-size:13px;color:#8B95A1">{{ holdCount }}종목 · 평가손익 <b style="color:{{ unrealColor }}">{{ unrealStr }}밑</b></div></div>
       <div style="margin-top:8px">
         <sc-for list="{{ holds }}" as="h" hint-placeholder-count="0">
           <div onClick="{{ h.pick }}" style="display:flex;align-items:center;gap:12px;padding:14px 8px;border-bottom:1px solid #F2F4F6;flex-wrap:wrap;cursor:pointer;border-radius:12px" style-hover="background:#F9FAFB">
@@ -223,11 +221,11 @@ class Component extends DCLogic {
   state = { t: 0, user: null, users: {}, tab: "send", to: null, toOpen: false, toQ: "", amount: 0, loanMode: "borrow", msg: "", msgColor: MU, history: [], wds: [], big: null, tstats: null };
   async youth(borrow) { const st = this.state, W = WJ; let err = "", amt = 0;
     const r = await this.db.ref("users/" + this.uid).transaction(x => { err = ""; amt = 0; if (!x) return x; x.cash = x.cash || 0;
-      if (borrow) { const s = W.youthState(x, W.now()); if (!s.ok) { err = s.why; return; } amt = Math.min(W.YOUTH.max, Math.floor(st.amount || 0) || W.YOUTH.max); if (amt < 1e4) { err = "1만준 이상 입력하세요"; return; } x.cash += amt; x.yLoan = amt; x.yDue = Date.now() + W.YOUTH.term; x.yUsed = true; return x; }
+      if (borrow) { const s = W.youthState(x, W.now()); if (!s.ok) { err = s.why; return; } amt = Math.min(W.YOUTH.max, Math.floor(st.amount || 0) || W.YOUTH.max); if (amt < 1e4) { err = "1만밑 이상 입력하세요"; return; } x.cash += amt; x.yLoan = amt; x.yDue = Date.now() + W.YOUTH.term; x.yUsed = true; return x; }
       if (!(x.yLoan > 0)) { err = "갚을 청년 대출이 없어요"; return; } amt = Math.min(x.yLoan, x.cash, Math.floor(st.amount || 0) || x.yLoan); if (amt <= 0) { err = "현금이 부족해요"; return; } x.cash -= amt; x.yLoan -= amt; if (x.yLoan <= 0) { x.yLoan = 0; x.yDue = null; } return x; });
     if (!r.committed || err) return this.say(err || "실패");
     WJ.log(this.uid, borrow ? "loan" : "repay", { text: "청년 대출" + (borrow ? "" : " 상환"), amount: borrow ? amt : -amt }); this.setState({ amount: 0 });
-    this.say(borrow ? "청년 대출 " + WJ.fmt(amt) + "준 · 이자 없음, 7일 안에 갚아요" : "청년 대출 " + WJ.fmt(amt) + "준 상환", true); this.celebrate(borrow ? "청년 대출" : "상환 완료", (borrow ? "+" : "") + WJ.fmt(amt)); }
+    this.say(borrow ? "청년 대출 " + WJ.fmt(amt) + "밑 · 이자 없음, 7일 안에 갚아요" : "청년 대출 " + WJ.fmt(amt) + "밑 상환", true); this.celebrate(borrow ? "청년 대출" : "상환 완료", (borrow ? "+" : "") + WJ.fmt(amt)); }
   fmtCode(v) { const s = v.toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/^WJ/, "").slice(0, 12); return s ? "WJ-" + s.match(/.{1,4}/g).join("-") : ""; }
   leftStr(ms) { const h = Math.floor(ms / 3600000), m = Math.floor(ms / 60000) % 60; return h >= 24 ? Math.floor(h / 24) + "일 " + (h % 24) + "시간" : h + "시간 " + m + "분"; }
   async rename() {
@@ -241,7 +239,7 @@ class Component extends DCLogic {
     const code = this.state.atmCode || ""; if (this.state.atmBusy) return;
     if (!/^WJ-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) return this.setState({ atmMsg: "코드 12자리를 모두 입력하세요", atmOk: false });
     this.setState({ atmBusy: true, atmMsg: "" });
-    try { const r = await WJ.api("redeem", { code }); WJ.sfx("coin"); this.setState({ atmCode: "", atmMsg: WJ.fmt(r.amount) + "준으로 교환했어요 (보너스 " + WJ.fmt(r.bonus || 0) + "준 포함)", atmOk: true }); window.WJUI && WJUI.toast("<b>화폐 교환 +" + WJ.fmt(r.amount) + "준</b> · 보너스 " + WJ.fmt(r.bonus || 0) + "준", { icon: "🏧", html: true }); }
+    try { const r = await WJ.api("redeem", { code }); WJ.sfx("coin"); this.setState({ atmCode: "", atmMsg: WJ.fmt(r.amount) + "밑으로 교환했어요 (보너스 " + WJ.fmt(r.bonus || 0) + "밑 포함)", atmOk: true }); window.WJUI && WJUI.toast("<b>화폐 교환 +" + WJ.fmt(r.amount) + "밑</b> · 보너스 " + WJ.fmt(r.bonus || 0) + "밑", { icon: "🏧", html: true }); }
     catch (e) { WJ.sfx("lose"); this.setState({ atmMsg: e.message, atmOk: false }); }
     finally { this.setState({ atmBusy: false }); }
   }
@@ -274,7 +272,7 @@ class Component extends DCLogic {
       const toName = (st.users[st.to] || {}).name || st.to;
       this.db.ref("transfers").push({ from: this.uid, fromName: u.name, to: st.to, toName, amount: a, ts: Date.now() });
       WJ.log(this.uid, "send", { amount: -a, who: toName }); WJ.log(st.to, "recv", { amount: a, who: u.name });
-      this.setState({ amount: 0 }); this.say(`${toName}님에게 ${WJ.fmt(a)}준 보냈어요`, true); this.celebrate("송금 완료", "-" + WJ.fmt(a));
+      this.setState({ amount: 0 }); this.say(`${toName}님에게 ${WJ.fmt(a)}밑 보냈어요`, true); this.celebrate("송금 완료", "-" + WJ.fmt(a));
     } else if (st.tab === "withdraw") {
       if ((u.loan || 0) > 0 || (u.yLoan || 0) > 0) return this.say("대출을 먼저 갚아야 출금할 수 있습니다");
       const ok = await WJ.addCash(this.uid, -a); if (!ok) return this.say("잔액이 부족합니다");
@@ -290,7 +288,7 @@ class Component extends DCLogic {
         err = null; return x;
       });
       if (!r.committed || err) return this.say(err || "실패");
-      if (st.loanMode === "borrow") { WJ.log(this.uid, "loan", { amount: a }); this.say(`${WJ.fmt(a)}준 대출 완료 (갚을 돈 ${WJ.fmt(a * 1.1)}준)`, true); this.celebrate("대출 실행", "+" + WJ.fmt(a)); }
+      if (st.loanMode === "borrow") { WJ.log(this.uid, "loan", { amount: a }); this.say(`${WJ.fmt(a)}밑 대출 완료 (갚을 돈 ${WJ.fmt(a * 1.1)}밑)`, true); this.celebrate("대출 실행", "+" + WJ.fmt(a)); }
       else { WJ.log(this.uid, "repay", { amount: -Math.min(a, u.loan) }); this.say("상환 완료", true); this.celebrate("상환 완료", WJ.fmt(Math.min(a, u.loan))); }
       this.setState({ amount: 0 });
     }
@@ -305,25 +303,25 @@ class Component extends DCLogic {
     const cash = u.cash || 0, loan = u.loan || 0, limit = ready ? W.LOAN_LIMIT : 5000000;
     const quickBase = st.tab === "loan" && st.loanMode === "repay" ? Math.min(cash, loan) : st.tab === "loan" ? Math.floor((limit - loan) / 1.1) : cash;
     const quick = [["+1만", 1e4], ["+10만", 1e5], ["+100만", 1e6], ["절반", "h"], ["전액", "a"]].map(([label, v]) => ({ label, pick: () => { W && W.sfx("click"); this.setState({ amount: v === "a" ? Math.max(0, quickBase) : v === "h" ? Math.max(0, Math.floor(quickBase / 2)) : (st.amount || 0) + v }); } }));
-    const TAG = { buy: ["매수", UP], sell: ["매도", DN], send: ["송금", DN], recv: ["입금", UP], withdraw: ["출금", "#E07B00"], loan: ["대출", UP], repay: ["상환", DN], autorepay: ["자동상환", "#E07B00"], atm: ["화폐 교환", UP], coin: ["코인", "#7C3AED"], join: ["가입", AC], game: ["게임", AC], admin: ["관리자", "#E07B00"], daily: ["출석", AC], hack: ["해킹", "#00A661"], hacked: ["해킹 피해", DN], hackfail: ["해킹 실패", DN], hackup: ["보안 업글", "#7C3AED"], lotto: ["복권", "#E07B00"] };
-    const history = st.history.map(h => { const [tag, color] = TAG[h.type] || [h.type, MU]; let text = h.type === "buy" || h.type === "sell" ? `${h.stock} ${F(h.qty)}주 @ ${F(h.price)}` : h.type === "send" ? `${h.who}님에게` : h.type === "recv" ? `${h.who}님이 보냄` : h.type === "game" ? h.text || "게임" : h.text || tag; if ((h.type === "sell") && h.tax > 0) text += ` · 세금 ${F(h.tax)}`; const amt = h.type === "sell" ? h.pnl : h.type === "buy" ? -(h.qty * h.price) : h.amount; const badgeLabel = String(tag).replace(/\s+/g, ""); const badgeText = badgeLabel.length > 4 ? "기타" : badgeLabel.length === 4 ? badgeLabel.slice(0, 2) + "\n" + badgeLabel.slice(2) : badgeLabel; return { tag, badgeText, color: amt >= 0 ? UP : DN, text, time: new Date(h.ts).toLocaleString("ko-KR"), amount: ready ? W.signed(amt || 0) : "" }; });
+    const TAG = { buy: ["매수", UP], sell: ["매도", DN], send: ["송금", DN], recv: ["입금", UP], withdraw: ["출금", "#E07B00"], loan: ["대출", UP], repay: ["상환", DN], autorepay: ["자동상환", "#E07B00"], atm: ["화폐 교환", UP], coin: ["코인", "#7C3AED"], join: ["가입", AC], game: ["게임", AC], admin: ["관리자", "#E07B00"], daily: ["출석", AC], lotto: ["복권", "#E07B00"] };
+    const history = st.history.map(h => { const [tag, color] = TAG[h.type] || ["기타", MU]; let text = h.type === "buy" || h.type === "sell" ? `${h.stock} ${F(h.qty)}주 @ ${F(h.price)}` : h.type === "send" ? `${h.who}님에게` : h.type === "recv" ? `${h.who}님이 보냄` : h.type === "game" ? h.text || "게임" : h.text || tag; if (W && h.type !== "send" && h.type !== "recv") text = W.relabel(text); if ((h.type === "sell") && h.tax > 0) text += ` · 세금 ${F(h.tax)}`; const amt = h.type === "sell" ? h.pnl : h.type === "buy" ? -(h.qty * h.price) : h.amount; const badgeLabel = String(tag).replace(/\s+/g, ""); const badgeText = badgeLabel.length > 4 ? "기타" : badgeLabel.length === 4 ? badgeLabel.slice(0, 2) + "\n" + badgeLabel.slice(2) : badgeLabel; return { tag, badgeText, color: amt >= 0 ? UP : DN, text, time: new Date(h.ts).toLocaleString("ko-KR"), amount: ready ? W.signed(amt || 0) : "" }; });
     const SW = { pending: ["대기중", "#FFF3E0", "#E07B00"], paid: ["지급완료", "#E8F3FF", AC], rejected: ["거절·환불", "#FFF0F2", UP] };
-    const myWd = st.wds.map(w => { const s = SW[w.status] || SW.pending; return { amount: F(w.amount) + "준", time: new Date(w.ts).toLocaleString("ko-KR"), status: s[0], bg: s[1], fg: s[2] }; });
+    const myWd = st.wds.map(w => { const s = SW[w.status] || SW.pending; return { amount: F(w.amount) + "밑", time: new Date(w.ts).toLocaleString("ko-KR"), status: s[0], bg: s[1], fg: s[2] }; });
     const net = cash + stock - loan, H = u.holdings || {};
     const holds = ready ? Object.keys(H).map(k => { const i = +k.slice(1), h = H[k], s = W.STOCKS[i], p = W.price(i, t), val = p * h.q, pl = (p - h.avg) * h.q; return { name: s.name, sector: s.sector, qty: F(h.q), avg: F(h.avg), price: F(p), val: F(val), v: val, pl, pnl: W.signed(pl), pct: W.pct((p - h.avg) / h.avg * 100), color: pl > 0 ? UP : pl < 0 ? DN : MU, w: stock ? (val / stock * 100).toFixed(1) + "%" : "0%", pick: () => { localStorage.setItem("wj_sel", i); location.href = "trade.dc.html"; } }; }).sort((a, b) => b.v - a.v) : [];
     const unreal = holds.reduce((s, h) => s + h.pl, 0), tot = cash + stock;
     const ranked = ready ? Object.keys(st.users).filter(k => !st.users[k].banned).map(k => ({ k, v: W.netWorth(st.users[k], t) })).sort((a, b) => b.v - a.v) : [], ri = ranked.findIndex(x => x.k === this.uid);
     const tr = st.tstats || { w: 0, l: 0, d: 0, earn: 0 }, ret = (net - 1000000) / 1000000 * 100;
     const stats = [
-      { label: "총 수익률", value: (ret > 0 ? "+" : "") + ret.toFixed(2) + "%", sub: "시작 자금 1,000,000준 대비", color: ret > 0 ? UP : ret < 0 ? DN : "#191F28" },
+      { label: "총 수익률", value: (ret > 0 ? "+" : "") + ret.toFixed(2) + "%", sub: "시작 자금 1,000,000밑 대비", color: ret > 0 ? UP : ret < 0 ? DN : "#191F28" },
       { label: "평가손익", value: ready ? W.signed(unreal) : "0", sub: "보유 종목 기준", color: unreal > 0 ? UP : unreal < 0 ? DN : "#191F28" },
       { label: "실현손익", value: ready ? W.signed(u.realized || 0) : "0", sub: "팔아서 확정한 손익", color: (u.realized || 0) > 0 ? UP : (u.realized || 0) < 0 ? DN : "#191F28" },
       { label: "거래 횟수", value: (u.trades || 0) + "회", sub: "매수·매도 합계", color: "#191F28" },
       { label: "부자 순위", value: ri >= 0 ? ri + 1 + "위" : "-", sub: "전체 " + ranked.length + "명 중", color: "#191F28" },
-      { label: "대국 전적", value: tr.w + "승 " + tr.l + "패", sub: "대국 수익 " + (ready ? W.signed(tr.earn || 0) : "0") + "준", color: "#191F28" },
+      { label: "대국 전적", value: tr.w + "승 " + tr.l + "패", sub: "대국 수익 " + (ready ? W.signed(tr.earn || 0) : "0") + "밑", color: "#191F28" },
       { label: "연속 익절", value: (+(localStorage.getItem("wj_streak") || 0)) + "회", sub: "거래소 기록", color: UP },
       { label: "연속 출석", value: ((u.daily || {}).streak || 0) + "일", sub: "매일 접속하면 보상이 커져요", color: AC },
-      { label: "대출 여유", value: F(limit - loan) + "준", sub: "한도 " + F(limit) + "준", color: "#191F28" }
+      { label: "대출 여유", value: F(limit - loan) + "밑", sub: "한도 " + F(limit) + "밑", color: "#191F28" }
     ];
     const MS = [2e6, 5e6, 1e7, 3e7, 5e7, 1e8, 3e8, 5e8, 1e9], nx = MS.find(m => m > net), pv = MS.filter(m => m <= net).pop() || 0;
     const goalW = nx ? Math.max(2, Math.min(100, (net - pv) / (nx - pv) * 100)) : 100;
@@ -335,7 +333,7 @@ class Component extends DCLogic {
     return {
       userName: u.name || "", acctNo, stats, holds, holdCount: holds.length, noHolds: holds.length === 0, unrealStr: ready ? W.signed(unreal) : "0", unrealColor: unreal > 0 ? UP : unreal < 0 ? DN : MU,
       cashW: tot > 0 ? (cash / tot * 100).toFixed(1) + "%" : "100%", stockW: tot > 0 ? (stock / tot * 100).toFixed(1) + "%" : "0%",
-      goalLabel: nx ? F(nx) + "준" : "최고 등급 달성!", goalNote: nx ? "앞으로 " + F(nx - net) + "준 남았어요" : "전설의 부자", goalW: goalW.toFixed(1) + "%", recent: history.slice(0, 7),
+      goalLabel: nx ? F(nx) + "밑" : "최고 등급 달성!", goalNote: nx ? "앞으로 " + F(nx - net) + "밑 남았어요" : "전설의 부자", goalW: goalW.toFixed(1) + "%", recent: history.slice(0, 7),
       cashStr: F(cash), stockStr: F(stock), loanStr: F(loan), netStr: F(cash + stock - loan),
       tabs, isSend: st.tab === "send", isWithdraw: st.tab === "withdraw", isLoan: st.tab === "loan", isHistory: st.tab === "history", showAmount: st.tab !== "history" && st.tab !== "atm",
       renaming: !!st.renaming, notRenaming: !st.renaming, renameLabel: u.guest ? "닉네임 정하기" : "닉네임 바꾸기", newName: st.newName || "", setNewName: e => this.setState({ newName: e.target.value }),
@@ -348,12 +346,12 @@ class Component extends DCLogic {
       toggleTo: () => this.setState({ toOpen: !st.toOpen }), closeTo: () => this.setState({ toOpen: false }), toQ: st.toQ, setToQ: e => this.setState({ toQ: e.target.value }),
       toItems: others.map(k => ({ name: st.users[k].name, initial: (st.users[k].name || "?")[0], pick: () => this.setState({ to: k, toOpen: false }) })), toEmpty: others.length === 0,
       amountStr: st.amount ? F(st.amount) : "", setAmount: e => this.setState({ amount: +e.target.value.replace(/\D/g, "") || 0 }), quick,
-      submitLabel: st.tab === "send" ? "보내기" : st.tab === "withdraw" ? "출금 신청하기" : borrow ? `${F(st.amount)}준 빌리기` : "갚기",
+      submitLabel: st.tab === "send" ? "보내기" : st.tab === "withdraw" ? "출금 신청하기" : borrow ? `${F(st.amount)}밑 빌리기` : "갚기",
       submit: this.submit, msg: st.msg, msgColor: st.msgColor,
       ...(() => { const ys = W.youthState ? W.youthState(u, W.now()) : { ok: false, why: "" }, yl = u.yLoan || 0, yd = u.yDue ? u.yDue - Date.now() : 0, a = Math.floor(st.amount || 0);
         return { yCan: !!ys.ok, yHas: yl > 0, yBg: ys.ok ? "#E8F3FF" : yl > 0 ? "#FFF8E6" : "#F2F4F6", yTag: ys.ok ? "받을 수 있어요 · " + Math.ceil(ys.left / 864e5) + "일 남음" : yl > 0 ? "이용 중" : ys.why, yTagFg: ys.ok ? "#3182F6" : yl > 0 ? "#E07B00" : "#8B95A1",
           yLoanStr: F(yl), yDueStr: yd > 0 ? Math.ceil(yd / 36e5) + "시간 안에 갚기" : "기한 지남", yDueFg: yd > 864e5 ? "#4E5968" : "#F04452",
-          yBorrowLabel: (a ? F(Math.min(a, 3e6)) : "300만") + "준 받기", yRepayLabel: a ? F(Math.min(a, yl)) + "준 갚기" : "전부 갚기", yBorrow: () => this.youth(true), yRepay: () => this.youth(false) }; })(),
+          yBorrowLabel: (a ? F(Math.min(a, 3e6)) : "300만") + "밑 받기", yRepayLabel: a ? F(Math.min(a, yl)) + "밑 갚기" : "전부 갚기", yBorrow: () => this.youth(true), yRepay: () => this.youth(false) }; })(),
       loanLimit: F(limit), loanLeft: F(limit - loan), loanPctW: lp.toFixed(0) + "%",
       loanBorrow: () => this.setState({ loanMode: "borrow", amount: 0 }), loanRepay: () => this.setState({ loanMode: "repay", amount: 0 }),
       borrowBg: borrow ? "#fff" : "transparent", borrowFg: borrow ? "#191F28" : MU, repayBg: borrow ? "transparent" : "#fff", repayFg: borrow ? MU : "#191F28",
