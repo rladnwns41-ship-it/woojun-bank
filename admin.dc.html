@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>우준은행 · 관리자</title>
+<title>밑빠진독저축은행 · 관리자</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%233182F6%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2738%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27sans-serif%27%3EW%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="noindex,nofollow">
 <script src="./support.js"></script>
@@ -34,7 +34,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
     <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#fff">
       <form onSubmit="{{ login }}" style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px">
         <span style="align-self:flex-start;font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;background:#FFF3E0;color:#E07B00">ADMIN</span>
-        <div style="font-size:26px;font-weight:800;letter-spacing:-0.6px;margin-bottom:10px">우준은행 관리자</div>
+        <div style="font-size:26px;font-weight:800;letter-spacing:-0.6px;margin-bottom:10px">밑빠진독저축은행 관리자</div>
         <input type="email" value="{{ email }}" onInput="{{ setEmail }}" placeholder="관리자 이메일" style="height:58px;border-radius:14px;border:0;background:#F2F4F6;color:#191F28;font-size:17px;padding:0 18px;outline:none" style-focus="box-shadow:inset 0 0 0 2px #3182F6;background:#fff">
         <input type="password" autocomplete="current-password" value="{{ pw }}" onInput="{{ setPw }}" placeholder="Firebase Auth 비밀번호" style="height:58px;border-radius:14px;border:0;background:#F2F4F6;color:#191F28;font-size:17px;padding:0 18px;outline:none" style-focus="box-shadow:inset 0 0 0 2px #3182F6;background:#fff">
         <sc-if value="{{ err }}" hint-placeholder-val="{{ false }}"><div style="color:#F04452;font-size:14px;line-height:1.5">{{ err }}</div></sc-if>
@@ -46,7 +46,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
   <sc-if value="{{ unlocked }}" hint-placeholder-val="{{ false }}">
     <header style="position:sticky;top:0;z-index:20;background:#191F28;color:#fff">
       <div style="max-width:1320px;margin:0 auto;height:60px;display:flex;align-items:center;gap:16px;padding:0 20px">
-        <div style="font-size:18px;font-weight:800;flex:1">우준은행 <span style="color:#FFB020">관리자</span></div>
+        <div style="font-size:18px;font-weight:800;flex:1">밑빠진독저축은행 <span style="color:#FFB020">관리자</span></div>
         <div style="font-size:14px;color:#B0B8C1">플레이어 {{ userCount }}명 · 총 현금 {{ totalCash }}준</div>
         <button onClick="{{ logout }}" style="height:34px;padding:0 12px;border-radius:9px;border:0;background:#333D4B;color:#fff;cursor:pointer;font-size:13px;font-weight:600">나가기</button>
       </div>

@@ -1,4 +1,4 @@
-// 우준은행 공통 UI — 탭 글리치·스크램블, 네온 인디케이터, 페이지 전환, 토스트, Ctrl+K 빠른 이동, 출석 보상, 알림
+// 밑빠진독저축은행 공통 UI — 탭 글리치·스크램블, 네온 인디케이터, 페이지 전환, 토스트, Ctrl+K 빠른 이동, 출석 보상, 알림
 (function () {
   if (window.WJUI) return;
   const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;

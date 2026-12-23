@@ -43,7 +43,19 @@
     if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
   }
   // 이 브라우저의 주인 계정. 없으면 null
-  async function deviceOwner() { const db = await ready; const s = await db.ref("deviceOwners/" + DID).once("value").catch(() => null); return s ? s.val() : null; }
+  // 게스트가 먼저 주인이 된 브라우저는 나중에 로그인한 정식 계정이 "{브라우저 ID}_m"에 주인으로 등록되고, 그 기록이 우선한다.
+  // (보안 규칙상 이미 있는 deviceOwners 기록은 덮어쓸 수 없어서 따로 저장)
+  async function deviceOwner() {
+    const db = await ready;
+    const [m, o] = await Promise.all([DID + "_m", DID].map(k => db.ref("deviceOwners/" + k).once("value").then(s => s.val()).catch(() => null)));
+    return m || o;
+  }
+  const guestName = () => "게스트" + DID.slice(0, 4).toUpperCase();
+  function isGuestOwner(o) { return !!(o && (o.g || o.n === guestName())); }
+  async function claimDevice(k, n, overGuest) {
+    const db = await ready;
+    return db.ref("deviceOwners/" + DID + (overGuest ? "_m" : "")).transaction(v => v || { k, n, t: Date.now() }).catch(() => {});
+  }
   // 두 계정이 같은 브라우저를 쓴 적이 있는지 (브라우저 ID만 비교. 기기 지문은 같은 기종이면 겹쳐서 차단에 안 씀)
   async function isLinked(a, b) {
     if (!a || !b || a === b) return false; const db = await ready;
@@ -68,12 +80,17 @@
           const bu = await _db.ref("bans/uids/" + user.uid).once("value").catch(() => null);
           if (bu && bu.val()) { banScreen("이 계정은 정지됐어요."); await _auth.signOut(); _accountKey = null; return; }
           const me = (await _db.ref("users/" + _accountKey).once("value").catch(() => null))?.val() || {};
-          const own = await _db.ref("deviceOwners/" + DID).once("value").catch(() => null), ov = own && own.val();
-          if (ov && ov.k && ov.k !== _accountKey && !me.altOk) {
+          const ov = await deviceOwner(), other = !!(ov && ov.k && ov.k !== _accountKey && !me.altOk);
+          // 주인이 게스트면 정식 계정 로그인을 막지 않고 주인을 넘겨받는다
+          const overGuest = other && !user.isAnonymous && (isGuestOwner(ov) || (await _db.ref("users/" + ov.k + "/guest").once("value").catch(() => null))?.val() === true);
+          if (overGuest) {
+            if (me.name) claimDevice(_accountKey, me.name, true);
+            if (me.altOf && me.altOf.k === ov.k) _db.ref("users/" + _accountKey + "/altOf").remove().catch(() => {});
+          } else if (other) {
             _db.ref("users/" + _accountKey + "/altOf").set({ k: ov.k, n: ov.n || "", t: Date.now() }).catch(() => {});
             altScreen(ov.n); await _auth.signOut(); _accountKey = null; return;
           }
-          if (!ov && me.name) _db.ref("deviceOwners/" + DID).transaction(v => v || { k: _accountKey, n: me.name, t: Date.now() }).catch(() => {});
+          if (!ov && me.name) _db.ref("deviceOwners/" + DID).transaction(v => v || { k: _accountKey, n: me.name, t: Date.now(), g: user.isAnonymous || null }).catch(() => {});
           _db.ref("users/" + _accountKey + "/fps/" + FP).set(Date.now()).catch(() => {});
           _db.ref("users/" + _accountKey + "/devices/" + DID).set({ t: Date.now(), ua: navigator.userAgent.slice(0, 120) }).catch(() => {});
           _db.ref("users/" + _accountKey + "/authUid").set(user.uid).catch(() => {});
@@ -104,7 +121,7 @@
   async function guestLogin() {
     await ready; const ow = await deviceOwner(); if (ow && ow.k) throw new Error("이 브라우저에는 이미 " + (ow.n || "다른") + " 계정이 있어요. 그 계정으로 로그인하세요"); const cred = await _auth.signInAnonymously(); const k = cred.user.uid;
     const snap = await _db.ref("users/" + k).once("value");
-    if (!snap.exists()) { const nm = "게스트" + DID.slice(0, 4).toUpperCase(); await _db.ref("users/" + k).set({ name: nm, fps: { [FP]: Date.now() }, cash: START_CASH, loan: 0, createdAt: Date.now(), authUid: k, guest: true }); log(k, "join", { amount: START_CASH }); _db.ref("deviceOwners/" + DID).transaction(v => v || { k, n: nm, t: Date.now() }).catch(() => {}); }
+    if (!snap.exists()) { const nm = guestName(); await _db.ref("users/" + k).set({ name: nm, fps: { [FP]: Date.now() }, cash: START_CASH, loan: 0, createdAt: Date.now(), authUid: k, guest: true }); log(k, "join", { amount: START_CASH }); _db.ref("deviceOwners/" + DID).transaction(v => v || { k, n: nm, t: Date.now(), g: true }).catch(() => {}); }
     _accountKey = k; return k;
   }
   function isGuest() { return !!(_auth && _auth.currentUser && _auth.currentUser.isAnonymous); }
@@ -113,7 +130,7 @@
   const SECTORS = ["전체", "IT·전자", "금융", "유통", "식품", "자동차", "바이오", "엔터·게임", "에너지·화학", "중공업", "통신", "코인·테마"];
   const RAW = {
     "IT·전자": ["우준전자", "우준반도체", "도윤테크", "하늘소프트", "별빛디스플레이", "민준모바일", "서연AI", "코딩랩스"],
-    "금융": ["우준은행", "도윤증권", "지호캐피탈", "하은생명", "바다카드"],
+    "금융": ["밑빠진독저축은행", "도윤증권", "지호캐피탈", "하은생명", "바다카드"],
     "유통": ["도윤마트", "우준백화점", "편의24", "시우홈쇼핑", "새벽배송"],
     "식품": ["맛나식품", "우준라면", "달콤제과", "지우치킨", "초록음료", "한입베이커리"],
     "자동차": ["우준모터스", "질주오토", "번개배터리", "도윤타이어"],
@@ -387,7 +404,7 @@
     setInterval(beat, 30000); document.addEventListener("visibilitychange", () => { if (!document.hidden) beat(); });
     db.ref("online").once("value").then(o => { const v = o.val() || {}, t = srvNow(); Object.keys(v).forEach(k => { if (k !== u && (!v[k] || !v[k].t || t - v[k].t > 300000)) db.ref("online/" + k).remove().catch(() => {}); }); }).catch(() => {});
   }
-  window.WJ = { eqMul, eqTax, eqHack, boost, tabOn, MIN_HOLD, FP, deviceOwner, isLinked, CONFIG, hackDisabled, TAX, taxOf, hackOpen, kstWeekday, LIMIT, limitState, limits, prevClose, DID, api, guestLogin, isGuest, collectLoan, LOAN_TERM, LOAN_PENALTY, npcFeed, presence, liveOnline, onlineCount, JP0: 10000000, hk: (i) => "s" + i, ready, authReady, auth: () => _auth, activateAccount, setAccountKey, db: () => _db, STOCKS, SECTORS, price, now, open, change, marketOpen, marketStatus, news, fmt, signed, pct, holdingsValue, netWorth, uid, requireUser, logout, keyOf, addCash, log, sfx, confetti, START_CASH: 1000000, LOAN_LIMIT: 5000000, LOAN_FEE: 0.1, YOUTH, youthState, stockAt: i => STOCKS[i] || { i, name: "?", code: "-", sector: "" } };
+  window.WJ = { eqMul, eqTax, eqHack, boost, tabOn, MIN_HOLD, FP, deviceOwner, isGuestOwner, claimDevice, isLinked, CONFIG, hackDisabled, TAX, taxOf, hackOpen, kstWeekday, LIMIT, limitState, limits, prevClose, DID, api, guestLogin, isGuest, collectLoan, LOAN_TERM, LOAN_PENALTY, npcFeed, presence, liveOnline, onlineCount, JP0: 10000000, hk: (i) => "s" + i, ready, authReady, auth: () => _auth, activateAccount, setAccountKey, db: () => _db, STOCKS, SECTORS, price, now, open, change, marketOpen, marketStatus, news, fmt, signed, pct, holdingsValue, netWorth, uid, requireUser, logout, keyOf, addCash, log, sfx, confetti, START_CASH: 1000000, LOAN_LIMIT: 5000000, LOAN_FEE: 0.1, YOUTH, youthState, stockAt: i => STOCKS[i] || { i, name: "?", code: "-", sector: "" } };
   // 모든 탭 + 관리자에서 같은 실시간 이벤트를 표시한다.
   load("live-event.js?v=20261022-left-window").catch(e => console.warn("이벤트 UI를 불러오지 못했어요", e));
 })();

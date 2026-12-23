@@ -1,4 +1,4 @@
-// 우준은행 토너먼트 — 접속자 초대 → 수락하면 참가 보너스 → 대진표 → 대국마다 둘 다 준비 완료하면 시작 → 최종 우승자가 상금
+// 밑빠진독저축은행 토너먼트 — 접속자 초대 → 수락하면 참가 보너스 → 대진표 → 대국마다 둘 다 준비 완료하면 시작 → 최종 우승자가 상금
 // 모든 로그인 페이지에서 돌아간다(wj-ui.js가 불러옴). 진행은 접속 중인 아무 브라우저나 트랜잭션으로 한 단계씩 밀어 준다.
 (function () {
   if (window.WJT) return;
@@ -157,9 +157,9 @@
   // 상태가 바뀔 때 알림 (초대 · 라운드 결과 · 우승)
   function notice(c) {
     if (!c || !me) return;
-    if (c.st === "invite" && c.p && c.p[me] && c.p[me].s === "inv" && seenInvite !== c.id) { seenInvite = c.id; try { WJ.sfx("bell"); if (document.hidden) { WJUI.blink("● 토너먼트 초대!"); WJUI.notify("우준은행 토너먼트", (GAMES[c.g] || c.g) + " 토너먼트에 초대됐어요. 수락하면 5만준!"); } } catch (e) {} }
+    if (c.st === "invite" && c.p && c.p[me] && c.p[me].s === "inv" && seenInvite !== c.id) { seenInvite = c.id; try { WJ.sfx("bell"); if (document.hidden) { WJUI.blink("● 토너먼트 초대!"); WJUI.notify("밑빠진독저축은행 토너먼트", (GAMES[c.g] || c.g) + " 토너먼트에 초대됐어요. 수락하면 5만준!"); } } catch (e) {} }
     (c.r || []).forEach((R, ri) => (R || []).forEach((m, i) => { if (!m || (m.a !== me && m.b !== me)) return; const k = c.id + ":" + ri + ":" + i;
-      if (m.room && !m.w && !prevW[k + "r"]) { prevW[k + "r"] = 1; if (!onRoomPage(m.room)) { try { WJ.sfx("bell"); if (document.hidden) { WJUI.blink("● 대국 시작!"); WJUI.notify("우준은행 토너먼트", "대국이 시작됐어요. 지금 입장하세요!"); } } catch (e) {} } }
+      if (m.room && !m.w && !prevW[k + "r"]) { prevW[k + "r"] = 1; if (!onRoomPage(m.room)) { try { WJ.sfx("bell"); if (document.hidden) { WJUI.blink("● 대국 시작!"); WJUI.notify("밑빠진독저축은행 토너먼트", "대국이 시작됐어요. 지금 입장하세요!"); } } catch (e) {} } }
       if (m.w && !prevW[k]) { prevW[k] = 1; if (!prevW._init) return; if (c.st === "done" && c.champ === me) return; if (m.w === me) toast(m.b ? "<b>" + roundName(R.length * 2) + " 승리!</b> 다음 라운드로 올라가요" : "부전승으로 다음 라운드에 올라가요", "🎉"); else toast(roundName(R.length * 2) + "에서 탈락했어요 · " + esc(m.why || ""), "🥲"); }
     }));
     if (c.st === "done" && c.champ === me && !prevW[c.id + "champ"]) { prevW[c.id + "champ"] = 1; if (prevW._init) { try { WJ.sfx("win"); WJ.confetti(1.4); } catch (e) {} toast("<b>토너먼트 우승!</b> 상금 +" + F(c.prize || 0) + "준", "🏆"); } }

@@ -1,4 +1,4 @@
-// 우준은행 서버 — Render Web Service (Go)
+// 밑빠진독저축은행 서버 — Render Web Service (Go)
 // 정적 파일을 서빙하고, 돈이 걸린 민감한 작업(우준 화폐 발급·입금, 대출 자동 회수)을
 // Firebase Admin 권한으로 서버에서만 처리한다.
 package main

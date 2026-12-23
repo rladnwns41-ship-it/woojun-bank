@@ -1,4 +1,4 @@
-/* 우준은행 실시간 질문 이벤트. 기존 화면과 분리된 Shadow DOM을 사용한다. */
+/* 밑빠진독저축은행 실시간 질문 이벤트. 기존 화면과 분리된 Shadow DOM을 사용한다. */
 (function () {
   "use strict";
   if (window.WJLiveEvent) return;
